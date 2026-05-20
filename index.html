@@ -1,0 +1,3400 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>កម្មវិធីគ្រប់គ្រងថ្នាក់រៀន ៧A</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;500;600;700;800&family=Noto+Serif+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== THEME: ក្តៅសិល្បៈ (Default - Warm Art) ===== */
+  :root, [data-theme="warm"] {
+    --bg-primary: #f5f1e8;
+    --bg-secondary: #ffffff;
+    --bg-sidebar: #2d3e2d;
+    --bg-sidebar-hover: #3a4f3a;
+    --bg-sidebar-active: #d4a574;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5a5a5a;
+    --text-sidebar: #e8e0d0;
+    --text-sidebar-muted: #a8b8a8;
+    --accent: #8b4513;
+    --accent-light: #d4a574;
+    --accent-dark: #5d2f0a;
+    --success: #4a7c3a;
+    --danger: #a63232;
+    --warning: #d49000;
+    --border: #d8cfb8;
+    --shadow: 0 2px 8px rgba(45, 62, 45, 0.08);
+    --shadow-lg: 0 8px 24px rgba(45, 62, 45, 0.12);
+  }
+
+  /* ===== THEME: សមុទ្រ (Ocean) ===== */
+  [data-theme="ocean"] {
+    --bg-primary: #eef4f8;
+    --bg-secondary: #ffffff;
+    --bg-sidebar: #1e3a5f;
+    --bg-sidebar-hover: #2c4f7c;
+    --bg-sidebar-active: #4a90c2;
+    --text-primary: #1a2332;
+    --text-secondary: #5a6b7c;
+    --text-sidebar: #e0ecf5;
+    --text-sidebar-muted: #a8c0d4;
+    --accent: #2c6db5;
+    --accent-light: #6ba3d8;
+    --accent-dark: #1a4a85;
+    --success: #2a8a6b;
+    --danger: #c2384a;
+    --warning: #e09430;
+    --border: #c8d8e4;
+    --shadow: 0 2px 8px rgba(30, 58, 95, 0.1);
+    --shadow-lg: 0 8px 24px rgba(30, 58, 95, 0.15);
+  }
+
+  /* ===== THEME: ព្រៃ (Forest) ===== */
+  [data-theme="forest"] {
+    --bg-primary: #eef5ee;
+    --bg-secondary: #ffffff;
+    --bg-sidebar: #1f3d2a;
+    --bg-sidebar-hover: #2e5640;
+    --bg-sidebar-active: #6ba377;
+    --text-primary: #1a2a1f;
+    --text-secondary: #4a5c50;
+    --text-sidebar: #e0ecdf;
+    --text-sidebar-muted: #a8c0a8;
+    --accent: #2d7a40;
+    --accent-light: #7ab590;
+    --accent-dark: #1a5028;
+    --success: #2a7c4a;
+    --danger: #b53848;
+    --warning: #d49000;
+    --border: #c4d8c4;
+    --shadow: 0 2px 8px rgba(31, 61, 42, 0.1);
+    --shadow-lg: 0 8px 24px rgba(31, 61, 42, 0.15);
+  }
+
+  /* ===== THEME: ព្រះអាទិត្យលិច (Sunset) ===== */
+  [data-theme="sunset"] {
+    --bg-primary: #fdf2f4;
+    --bg-secondary: #ffffff;
+    --bg-sidebar: #5d2a4a;
+    --bg-sidebar-hover: #783b5f;
+    --bg-sidebar-active: #d68aae;
+    --text-primary: #2a1a22;
+    --text-secondary: #6c4a5a;
+    --text-sidebar: #f5e0ec;
+    --text-sidebar-muted: #c0a8b4;
+    --accent: #c44a7b;
+    --accent-light: #e89ab7;
+    --accent-dark: #8a2954;
+    --success: #4a8a5c;
+    --danger: #b53848;
+    --warning: #e09430;
+    --border: #e8c8d4;
+    --shadow: 0 2px 8px rgba(93, 42, 74, 0.1);
+    --shadow-lg: 0 8px 24px rgba(93, 42, 74, 0.15);
+  }
+
+  /* ===== THEME: ងងឹត (Dark) ===== */
+  [data-theme="dark"] {
+    --bg-primary: #1a1d22;
+    --bg-secondary: #252930;
+    --bg-sidebar: #12141a;
+    --bg-sidebar-hover: #1f2329;
+    --bg-sidebar-active: #4a90c2;
+    --text-primary: #e8eaed;
+    --text-secondary: #9ca3af;
+    --text-sidebar: #d8dde2;
+    --text-sidebar-muted: #6b7280;
+    --accent: #5b9fde;
+    --accent-light: #7ab5e8;
+    --accent-dark: #3a7cb8;
+    --success: #4ade80;
+    --danger: #f87171;
+    --warning: #fbbf24;
+    --border: #374151;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  /* ===== THEME: កាហ្វេ (Coffee) ===== */
+  [data-theme="coffee"] {
+    --bg-primary: #f5ede0;
+    --bg-secondary: #fffaf0;
+    --bg-sidebar: #3d2817;
+    --bg-sidebar-hover: #5a3a22;
+    --bg-sidebar-active: #c89968;
+    --text-primary: #2a1f17;
+    --text-secondary: #6c5c50;
+    --text-sidebar: #f0e4d0;
+    --text-sidebar-muted: #b8a890;
+    --accent: #a0623a;
+    --accent-light: #d4a87a;
+    --accent-dark: #6a3f1f;
+    --success: #6a8a3a;
+    --danger: #b53838;
+    --warning: #d48a00;
+    --border: #d8c8b0;
+    --shadow: 0 2px 8px rgba(61, 40, 23, 0.1);
+    --shadow-lg: 0 8px 24px rgba(61, 40, 23, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans Khmer', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    width: 280px;
+    background: var(--bg-sidebar);
+    color: var(--text-sidebar);
+    min-height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: linear-gradient(135deg, var(--accent-dark), var(--bg-sidebar));
+    position: relative;
+  }
+
+  .sidebar-header h1 {
+    font-family: 'Noto Serif Khmer', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-header .subtitle {
+    font-size: 0.85rem;
+    color: var(--accent-light);
+  }
+
+  /* ===== THEME SWITCHER ===== */
+  .theme-switcher-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .theme-switcher-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: rotate(15deg) scale(1.1);
+  }
+
+  .theme-menu {
+    position: absolute;
+    top: 60px;
+    right: 12px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg);
+    padding: 8px;
+    min-width: 200px;
+    z-index: 200;
+    display: none;
+    border: 1px solid var(--border);
+  }
+
+  .theme-menu.open {
+    display: block;
+    animation: themeMenuFade 0.2s ease-out;
+  }
+
+  @keyframes themeMenuFade {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .theme-menu-title {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+  }
+
+  .theme-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+  }
+
+  .theme-option:hover {
+    background: var(--bg-primary);
+  }
+
+  .theme-option.active {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .theme-option.active .theme-dot {
+    box-shadow: 0 0 0 2px #fff;
+  }
+
+  .theme-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .nav-menu {
+    list-style: none;
+    padding: 12px 0;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: var(--text-sidebar);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    user-select: none;
+  }
+
+  .nav-link:hover {
+    background: var(--bg-sidebar-hover);
+    border-left-color: var(--accent-light);
+  }
+
+  .nav-link.active {
+    background: var(--bg-sidebar-hover);
+    border-left-color: var(--accent-light);
+    color: #fff;
+  }
+
+  .nav-icon {
+    font-size: 1.2rem;
+    margin-right: 12px;
+    width: 24px;
+    text-align: center;
+  }
+
+  .nav-arrow {
+    margin-left: auto;
+    transition: transform 0.3s;
+    font-size: 0.8rem;
+  }
+
+  .nav-item.open .nav-arrow {
+    transform: rotate(90deg);
+  }
+
+  .sub-menu {
+    list-style: none;
+    background: rgba(0,0,0,0.2);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+  }
+
+  .nav-item.open .sub-menu {
+    max-height: 500px;
+  }
+
+  .sub-link {
+    display: block;
+    padding: 10px 20px 10px 56px;
+    color: var(--text-sidebar-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+
+  .sub-link:hover {
+    background: var(--bg-sidebar-hover);
+    color: #fff;
+  }
+
+  .sub-link.active {
+    background: var(--accent);
+    color: #fff;
+    border-left-color: var(--accent-light);
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main {
+    margin-left: 280px;
+    flex: 1;
+    padding: 32px;
+    min-height: 100vh;
+  }
+
+  .page-header {
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .page-title {
+    font-family: 'Noto Serif Khmer', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  .page-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: var(--bg-primary); }
+
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover { background: #3a6a2a; }
+
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover { background: #862525; }
+
+  .btn-warning { background: var(--warning); color: #fff; }
+  .btn-warning:hover { background: #b07800; }
+
+  .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--bg-secondary);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    font-family: 'Noto Serif Khmer', serif;
+  }
+
+  /* ===== TABLES ===== */
+  .table-wrapper {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  thead {
+    background: var(--accent-dark);
+    color: #fff;
+  }
+
+  th {
+    padding: 14px 12px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  tbody tr:hover {
+    background: var(--bg-primary);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .student-photo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+  }
+
+  .photo-placeholder {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--accent-dark);
+    font-size: 0.9rem;
+  }
+
+  .actions-cell {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== FORMS ===== */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group.full-width {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+  }
+
+  input, select, textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: var(--bg-secondary);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+  }
+
+  input[type="file"] {
+    padding: 6px;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif Khmer', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    margin: 20px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title:first-child { margin-top: 0; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 800px;
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .modal-title {
+    font-family: 'Noto Serif Khmer', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  .close-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 4px 8px;
+  }
+
+  .close-btn:hover { color: var(--danger); }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== BADGES ===== */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .badge-present { background: #d4edd4; color: var(--success); }
+  .badge-absent { background: #f5d4d4; color: var(--danger); }
+  .badge-permission { background: #fde9c4; color: var(--warning); }
+  .badge-male { background: #d4e3f5; color: #2c5b8f; }
+  .badge-female { background: #f5d4e9; color: #8f2c6e; }
+
+  /* ===== ATTENDANCE ===== */
+  .attendance-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .attendance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .attendance-row {
+    background: var(--bg-secondary);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .attendance-row .info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .attendance-row .name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .attendance-row .id {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .att-buttons {
+    display: flex;
+    gap: 4px;
+  }
+
+  .att-btn {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-family: inherit;
+  }
+
+  .att-btn.active.present { background: var(--success); color: #fff; border-color: var(--success); }
+  .att-btn.active.absent { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .att-btn.active.permission { background: var(--warning); color: #fff; border-color: var(--warning); }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+  }
+
+  .empty-state .icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    opacity: 0.3;
+  }
+
+  /* ===== UTILITIES ===== */
+  .text-center { text-align: center; }
+  .text-success { color: var(--success); font-weight: 600; }
+  .text-danger { color: var(--danger); font-weight: 600; }
+  .text-warning { color: var(--warning); font-weight: 600; }
+
+  .filter-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-bar input, .filter-bar select {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--success);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    z-index: 2000;
+    transform: translateX(120%);
+    transition: transform 0.3s;
+    font-weight: 500;
+  }
+
+  .toast.show { transform: translateX(0); }
+  .toast.error { background: var(--danger); }
+
+  /* ===== PRINT ===== */
+  @media print {
+    .sidebar, .page-actions, .filter-bar, .actions-cell, .no-print {
+      display: none !important;
+    }
+    .main {
+      margin-left: 0;
+      padding: 0;
+    }
+    body { background: #fff; }
+    .card, .table-wrapper { box-shadow: none; border: 1px solid #999; }
+    thead { background: #444 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.3s;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; padding: 16px; }
+    .menu-toggle { display: block !important; }
+  }
+
+  .menu-toggle {
+    display: none;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 200;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2rem;
+  }
+
+  .grade-input {
+    width: 80px;
+    text-align: center;
+  }
+
+  /* ===== PHOTO UPLOADER ===== */
+  .photo-uploader {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    background: linear-gradient(135deg, #faf6ec 0%, #fff 100%);
+    transition: all 0.2s;
+  }
+
+  .photo-uploader:hover {
+    border-color: var(--accent-light);
+    background: linear-gradient(135deg, #fef5e8 0%, #fff 100%);
+  }
+
+  .photo-uploader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .photo-placeholder-big {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 3px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text-secondary);
+  }
+
+  .photo-icon {
+    font-size: 3rem;
+    opacity: 0.5;
+  }
+
+  .photo-hint {
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .photo-preview-img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--accent-light);
+    box-shadow: 0 4px 16px rgba(139, 69, 19, 0.2);
+  }
+
+  .photo-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .grade-input-sm {
+    width: 60px;
+    padding: 6px 4px;
+    font-size: 0.85rem;
+  }
+
+  .monthly-grade-table tbody tr:hover {
+    background: #fef9ed;
+  }
+
+  kbd {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-family: monospace;
+    font-size: 0.85em;
+    color: var(--accent-dark);
+  }
+
+  .compact-table {
+    font-size: 0.82rem;
+  }
+
+  .compact-table th, .compact-table td {
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+
+  .compact-table .grade-cell {
+    font-size: 0.85rem;
+  }
+
+  @media print {
+    .compact-table { font-size: 0.7rem; }
+    .compact-table th, .compact-table td { padding: 4px; }
+  }
+
+  .grade-cell {
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .grade-avg {
+    background: #fef5e8;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  .info-banner {
+    background: #fef5e8;
+    border-left: 4px solid var(--warning);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+  }
+
+  .print-header {
+    display: none;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  @media print {
+    .print-header { display: block; }
+    .print-header h2 { font-family: 'Noto Serif Khmer', serif; }
+  }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h1 id="sidebar-class-name">ថ្នាក់ទី ៧A</h1>
+    <div class="subtitle" id="sidebar-teacher-name">កម្មវិធីគ្រប់គ្រងថ្នាក់រៀន</div>
+    <button class="theme-switcher-btn" onclick="toggleThemeMenu()" title="ប្តូរ Theme">
+      <span id="theme-current-icon">🎨</span>
+    </button>
+    <div class="theme-menu" id="theme-menu">
+      <div class="theme-menu-title">ជ្រើសរើស Theme</div>
+      <div class="theme-option" data-theme-val="warm" onclick="setTheme('warm')">
+        <span class="theme-dot" style="background: linear-gradient(135deg, #8b4513, #d4a574);"></span>
+        <span>ក្តៅសិល្បៈ</span>
+      </div>
+      <div class="theme-option" data-theme-val="ocean" onclick="setTheme('ocean')">
+        <span class="theme-dot" style="background: linear-gradient(135deg, #1e3a5f, #6ba3d8);"></span>
+        <span>សមុទ្រ</span>
+      </div>
+      <div class="theme-option" data-theme-val="forest" onclick="setTheme('forest')">
+        <span class="theme-dot" style="background: linear-gradient(135deg, #1f3d2a, #7ab590);"></span>
+        <span>ព្រៃ</span>
+      </div>
+      <div class="theme-option" data-theme-val="sunset" onclick="setTheme('sunset')">
+        <span class="theme-dot" style="background: linear-gradient(135deg, #5d2a4a, #e89ab7);"></span>
+        <span>ព្រះអាទិត្យលិច</span>
+      </div>
+      <div class="theme-option" data-theme-val="coffee" onclick="setTheme('coffee')">
+        <span class="theme-dot" style="background: linear-gradient(135deg, #3d2817, #d4a87a);"></span>
+        <span>កាហ្វេ</span>
+      </div>
+      <div class="theme-option" data-theme-val="dark" onclick="setTheme('dark')">
+        <span class="theme-dot" style="background: linear-gradient(135deg, #12141a, #5b9fde);"></span>
+        <span>ងងឹត</span>
+      </div>
+    </div>
+  </div>
+  <ul class="nav-menu">
+    <li class="nav-item">
+      <div class="nav-link" data-page="dashboard">
+        <span class="nav-icon">🏠</span>
+        <span>ទំព័រដើម</span>
+      </div>
+    </li>
+
+    <li class="nav-item has-sub">
+      <div class="nav-link" onclick="toggleSubmenu(this)">
+        <span class="nav-icon">👥</span>
+        <span>គ្រប់គ្រងសិស្ស</span>
+        <span class="nav-arrow">▶</span>
+      </div>
+      <ul class="sub-menu">
+        <li class="sub-link" data-page="students-list">បញ្ជីសិស្ស</li>
+        <li class="sub-link" data-page="students-add">បន្ថែមសិស្សថ្មី</li>
+        <li class="sub-link" data-page="students-print">ព្រីនបញ្ជីសិស្ស</li>
+      </ul>
+    </li>
+
+    <li class="nav-item has-sub">
+      <div class="nav-link" onclick="toggleSubmenu(this)">
+        <span class="nav-icon">📋</span>
+        <span>គ្រប់គ្រងអវត្តមាន</span>
+        <span class="nav-arrow">▶</span>
+      </div>
+      <ul class="sub-menu">
+        <li class="sub-link" data-page="attendance-daily">អវត្តមានប្រចាំថ្ងៃ</li>
+        <li class="sub-link" data-page="attendance-monthly">សរុបអវត្តប្រចាំខែ</li>
+        <li class="sub-link" data-page="attendance-semester">សរុបអវត្តប្រចាំឆមាស</li>
+        <li class="sub-link" data-page="attendance-yearly">សរុបអវត្តប្រចាំឆ្នាំ</li>
+      </ul>
+    </li>
+
+    <li class="nav-item has-sub">
+      <div class="nav-link" onclick="toggleSubmenu(this)">
+        <span class="nav-icon">📝</span>
+        <span>គ្រប់គ្រងការប្រឡង</span>
+        <span class="nav-arrow">▶</span>
+      </div>
+      <ul class="sub-menu">
+        <li class="sub-link" data-page="subjects-manage">គ្រប់គ្រងមុខវិជ្ជា</li>
+        <li class="sub-link" data-page="exam-monthly">ប្រឡងប្រចាំខែ</li>
+        <li class="sub-link" data-page="exam-3months-1">ពិន្ទុ៣ខែលើកទី ១</li>
+        <li class="sub-link" data-page="exam-semester1">ពិន្ទុឆមាសទី ១</li>
+        <li class="sub-link" data-page="exam-semester1-avg">មធ្យមភាគប្រចាំឆមាសទី ១</li>
+        <li class="sub-link" data-page="exam-3months-2">ពិន្ទុ៣ខែលើកទី ២</li>
+        <li class="sub-link" data-page="exam-semester2">ពិន្ទុឆមាសទី ២</li>
+        <li class="sub-link" data-page="exam-semester2-avg">មធ្យមភាគប្រចាំឆមាសទី ២</li>
+        <li class="sub-link" data-page="exam-yearly">ពិន្ទុប្រចាំឆ្នាំ</li>
+      </ul>
+    </li>
+
+    <li class="nav-item has-sub">
+      <div class="nav-link" onclick="toggleSubmenu(this)">
+        <span class="nav-icon">💾</span>
+        <span>ទិន្នន័យ</span>
+        <span class="nav-arrow">▶</span>
+      </div>
+      <ul class="sub-menu">
+        <li class="sub-link" data-page="data-export">នាំចេញទិន្នន័យ</li>
+        <li class="sub-link" data-page="data-import">នាំចូលទិន្នន័យ</li>
+        <li class="sub-link" data-page="data-backup">បម្រុងទុក/ស្តារ</li>
+      </ul>
+    </li>
+
+    <li class="nav-item">
+      <div class="nav-link" data-page="settings">
+        <span class="nav-icon">⚙️</span>
+        <span>ការកំណត់</span>
+      </div>
+    </li>
+  </ul>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main" id="main-content">
+  <!-- Pages will be rendered here -->
+</main>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modal">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========================================================
+   THEME MANAGEMENT
+   ======================================================== */
+const THEME_KEY = 'classroom_7a_theme';
+const THEMES = {
+  warm: '🎨',
+  ocean: '🌊',
+  forest: '🌲',
+  sunset: '🌅',
+  coffee: '☕',
+  dark: '🌙'
+};
+
+function setTheme(themeName) {
+  if (!THEMES[themeName]) themeName = 'warm';
+  document.documentElement.setAttribute('data-theme', themeName);
+  try { localStorage.setItem(THEME_KEY, themeName); } catch(e) {}
+  // ធ្វើបច្ចុប្បន្នភាព icon និង active state
+  document.getElementById('theme-current-icon').textContent = THEMES[themeName];
+  document.querySelectorAll('.theme-option').forEach(el => {
+    el.classList.toggle('active', el.dataset.themeVal === themeName);
+  });
+  // បិទ menu
+  document.getElementById('theme-menu').classList.remove('open');
+}
+
+function toggleThemeMenu() {
+  document.getElementById('theme-menu').classList.toggle('open');
+}
+
+function loadTheme() {
+  let saved = 'warm';
+  try { saved = localStorage.getItem(THEME_KEY) || 'warm'; } catch(e) {}
+  setTheme(saved);
+}
+
+// បិទ theme menu ពេលចុចខាងក្រៅ
+document.addEventListener('click', e => {
+  const menu = document.getElementById('theme-menu');
+  const btn = document.querySelector('.theme-switcher-btn');
+  if (menu && menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+
+/* ========================================================
+   DATA LAYER
+   ======================================================== */
+const STORAGE_KEY = 'classroom_7a_data';
+
+let appData = {
+  students: [],
+  attendance: {}, // { 'YYYY-MM-DD': { studentId: 'present'|'absent'|'permission' } }
+  exams: {},      // { studentId: { subject: { m1, m2, m3, sem1, m4, m5, m6, sem2 } } }
+  subjects: [
+    { name: 'គណិតវិទ្យា', maxScore: 100, coefficient: 3 },
+    { name: 'ភាសាខ្មែរ', maxScore: 100, coefficient: 3 },
+    { name: 'ភាសាអង់គ្លេស', maxScore: 100, coefficient: 2 },
+    { name: 'រូបវិទ្យា', maxScore: 100, coefficient: 2 },
+    { name: 'គីមីវិទ្យា', maxScore: 100, coefficient: 2 },
+    { name: 'ជីវវិទ្យា', maxScore: 100, coefficient: 2 },
+    { name: 'ផែនដីវិទ្យា', maxScore: 50, coefficient: 1 },
+    { name: 'ប្រវត្តិវិទ្យា', maxScore: 50, coefficient: 1 },
+    { name: 'ភូមិវិទ្យា', maxScore: 50, coefficient: 1 },
+    { name: 'សីលធម៌-ពលរដ្ឋ', maxScore: 50, coefficient: 1 },
+    { name: 'កីឡា', maxScore: 50, coefficient: 1 },
+    { name: 'ព័ត៌មានវិទ្យា', maxScore: 50, coefficient: 1 }
+  ],
+  settings: { 
+    teacherName: '', 
+    schoolName: '', 
+    className: '៧A', 
+    schoolYear: '២០២៥-២០២៦' 
+  }
+};
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      appData = { ...appData, ...parsed };
+      // Migration: បំលែងមុខវិជ្ជាចាស់ (string) ទៅជារចនាសម្ព័ន្ធថ្មី (object)
+      appData.subjects = appData.subjects.map(s => {
+        if (typeof s === 'string') {
+          return { name: s, maxScore: 100, coefficient: 1 };
+        }
+        return { name: s.name, maxScore: s.maxScore || 100, coefficient: s.coefficient || 1 };
+      });
+    }
+  } catch(e) { console.error('Load error', e); }
+}
+
+// Helper: ទាញឈ្មោះមុខវិជ្ជាទាំងអស់ជា array
+function getSubjectNames() {
+  return appData.subjects.map(s => s.name);
+}
+
+// Helper: រកមុខវិជ្ជាតាមឈ្មោះ
+function getSubjectByName(name) {
+  return appData.subjects.find(s => s.name === name) || { name, maxScore: 100, coefficient: 1 };
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  } catch(e) {
+    showToast('មានបញ្ហាក្នុងការរក្សាទុក: ' + e.message, true);
+  }
+}
+
+function genId() {
+  return 'S' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substr(2, 3).toUpperCase();
+}
+
+/* ========================================================
+   UI HELPERS
+   ======================================================== */
+function showToast(msg, isError) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function openModal(html) {
+  document.getElementById('modal-content').innerHTML = html;
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target.id === 'modal') closeModal();
+});
+
+function toggleSubmenu(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  // បិទ sub-menu ផ្សេងទៀតទាំងអស់
+  document.querySelectorAll('.nav-item.has-sub').forEach(other => {
+    if (other !== item) other.classList.remove('open');
+  });
+  // បើក/បិទ sub-menu បច្ចុប្បន្ន
+  if (isOpen) {
+    item.classList.remove('open');
+  } else {
+    item.classList.add('open');
+  }
+}
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function formatDate(d) {
+  if (!d) return '';
+  const date = new Date(d);
+  return date.toLocaleDateString('km-KH');
+}
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+// Helper: បង្កើត​ print header ស្តង់ដារ​ដែលរួមបញ្ចូល​ឈ្មោះសាលា និងគ្រូ
+function printHeader(title, subtitle) {
+  const s = appData.settings;
+  return `
+    <div class="print-header">
+      ${s.schoolName ? `<div style="font-size: 1.1rem; font-weight: 600; margin-bottom: 4px;">${escapeHtml(s.schoolName)}</div>` : ''}
+      <h2>${title}</h2>
+      ${subtitle ? `<p>${subtitle}</p>` : ''}
+      ${s.teacherName ? `<p style="margin-top: 6px; font-style: italic;">គ្រូបន្ទុកថ្នាក់ ៖ ${escapeHtml(s.teacherName)}</p>` : ''}
+    </div>
+  `;
+}
+
+/* ========================================================
+   ROUTING
+   ======================================================== */
+const routes = {
+  'dashboard': renderDashboard,
+  'students-list': renderStudentsList,
+  'students-add': renderStudentForm,
+  'students-print': renderStudentsPrint,
+  'attendance-daily': renderAttendanceDaily,
+  'attendance-monthly': renderAttendanceMonthly,
+  'attendance-semester': renderAttendanceSemester,
+  'attendance-yearly': renderAttendanceYearly,
+  'exam-monthly': renderExamMonthly,
+  'exam-3months-1': () => renderExam3Months(1),
+  'exam-3months-2': () => renderExam3Months(2),
+  'exam-semester1-avg': () => renderSemesterAverage(1),
+  'exam-semester2-avg': () => renderSemesterAverage(2),
+  'subjects-manage': renderSubjectsManage,
+  'exam-semester1': () => renderExamSemester(1),
+  'exam-semester2': () => renderExamSemester(2),
+  'exam-yearly': renderExamYearly,
+  'data-export': renderDataExport,
+  'data-import': renderDataImport,
+  'data-backup': renderDataBackup,
+  'settings': renderSettings
+};
+
+function navigate(page) {
+  document.querySelectorAll('.nav-link, .sub-link').forEach(el => el.classList.remove('active'));
+  const target = document.querySelector(`[data-page="${page}"]`);
+  if (target) {
+    target.classList.add('active');
+    const parent = target.closest('.nav-item.has-sub');
+    // បិទ sub-menu ផ្សេងទៀតទាំងអស់ លើកលែងតែ parent នៃ tab បច្ចុប្បន្ន
+    document.querySelectorAll('.nav-item.has-sub').forEach(other => {
+      if (other !== parent) other.classList.remove('open');
+    });
+    if (parent) parent.classList.add('open');
+  } else {
+    // បើគ្មាន parent (ឧ. ទំព័រដើម) បិទ sub-menu ទាំងអស់
+    document.querySelectorAll('.nav-item.has-sub').forEach(item => item.classList.remove('open'));
+  }
+  const handler = routes[page] || renderDashboard;
+  handler();
+  if (window.innerWidth < 768) {
+    document.querySelector('.sidebar').classList.remove('open');
+  }
+}
+
+document.querySelectorAll('[data-page]').forEach(el => {
+  el.addEventListener('click', () => navigate(el.dataset.page));
+});
+
+/* ========================================================
+   DASHBOARD
+   ======================================================== */
+function renderDashboard() {
+  const total = appData.students.length;
+  const male = appData.students.filter(s => s.gender === 'ប្រុស').length;
+  const female = appData.students.filter(s => s.gender === 'ស្រី').length;
+  const today = todayStr();
+  const todayAtt = appData.attendance[today] || {};
+  const absentToday = Object.values(todayAtt).filter(v => v === 'absent').length;
+  const permToday = Object.values(todayAtt).filter(v => v === 'permission').length;
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">ទំព័រដើម</h2>
+      <div class="page-actions">
+        <span style="color: var(--text-secondary); font-size: 0.9rem;">ឆ្នាំសិក្សា ${appData.settings.schoolYear}</span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card" style="border-left-color: var(--accent);">
+        <div class="stat-label">សិស្សសរុប</div>
+        <div class="stat-value">${total}</div>
+      </div>
+      <div class="stat-card" style="border-left-color: #2c5b8f;">
+        <div class="stat-label">សិស្សប្រុស</div>
+        <div class="stat-value">${male}</div>
+      </div>
+      <div class="stat-card" style="border-left-color: #8f2c6e;">
+        <div class="stat-label">សិស្សស្រី</div>
+        <div class="stat-value">${female}</div>
+      </div>
+      <div class="stat-card" style="border-left-color: var(--danger);">
+        <div class="stat-label">អវត្តមានថ្ងៃនេះ</div>
+        <div class="stat-value">${absentToday}</div>
+      </div>
+      <div class="stat-card" style="border-left-color: var(--warning);">
+        <div class="stat-label">សុំច្បាប់ថ្ងៃនេះ</div>
+        <div class="stat-value">${permToday}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">ការណែនាំរហ័ស</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+        <button class="btn btn-primary" onclick="navigate('students-add')">➕ បន្ថែមសិស្សថ្មី</button>
+        <button class="btn btn-success" onclick="navigate('attendance-daily')">✅ កត់ត្រាអវត្តមាន</button>
+        <button class="btn btn-secondary" onclick="navigate('exam-monthly')">📝 បញ្ចូលពិន្ទុ</button>
+        <button class="btn btn-warning" onclick="navigate('data-export')">💾 នាំចេញទិន្នន័យ</button>
+      </div>
+    </div>
+
+    ${total === 0 ? `
+      <div class="card" style="border-left: 4px solid var(--warning);">
+        <h3 class="section-title">⚠️ ចាប់ផ្តើម</h3>
+        <p>មិនទាន់មានទិន្នន័យសិស្សនៅឡើយទេ។ សូមចាប់ផ្តើមដោយបន្ថែមសិស្សថ្មី ឬនាំចូលទិន្នន័យពីឯកសារ JSON ដែលបានបម្រុងទុក។</p>
+      </div>
+    ` : ''}
+  `;
+}
+
+/* ========================================================
+   STUDENTS - LIST
+   ======================================================== */
+function renderStudentsList() {
+  const filterText = '';
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">បញ្ជីសិស្ស</h2>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="navigate('students-add')">➕ បន្ថែមសិស្ស</button>
+        <button class="btn btn-secondary" onclick="navigate('students-print')">🖨️ ព្រីន</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="search-input" placeholder="🔍 ស្វែងរកតាមឈ្មោះ ឬអត្តលេខ..." oninput="filterStudents()">
+      <select id="filter-gender" onchange="filterStudents()">
+        <option value="">ភេទទាំងអស់</option>
+        <option value="ប្រុស">ប្រុស</option>
+        <option value="ស្រី">ស្រី</option>
+      </select>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="students-table">
+        ${renderStudentsTableContent(appData.students)}
+      </table>
+    </div>
+  `;
+}
+
+function renderStudentsTableContent(list) {
+  if (list.length === 0) {
+    return `<tbody><tr><td colspan="9"><div class="empty-state"><div class="icon">👥</div><div>មិនទាន់មានសិស្ស</div></div></td></tr></tbody>`;
+  }
+  return `
+    <thead>
+      <tr>
+        <th>រូប</th>
+        <th>អត្តលេខ</th>
+        <th>ឈ្មោះខ្មែរ</th>
+        <th>ឈ្មោះអង់គ្លេស</th>
+        <th>ភេទ</th>
+        <th>ថ្ងៃខែឆ្នាំកំណើត</th>
+        <th>មកពីសាលា</th>
+        <th>ទីលំនៅ</th>
+        <th>សកម្មភាព</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${list.map(s => `
+        <tr>
+          <td>${s.photo ? `<img src="${s.photo}" class="student-photo" alt="">` : `<div class="photo-placeholder">${escapeHtml((s.nameKh || '?')[0])}</div>`}</td>
+          <td><strong>${escapeHtml(s.studentId)}</strong></td>
+          <td>${escapeHtml(s.nameKh)}</td>
+          <td>${escapeHtml(s.nameEn)}</td>
+          <td><span class="badge badge-${s.gender === 'ប្រុស' ? 'male' : 'female'}">${escapeHtml(s.gender)}</span></td>
+          <td>${escapeHtml(s.dob)}</td>
+          <td>${escapeHtml(s.fromSchool || '-')}</td>
+          <td>${escapeHtml(s.address || '-')}</td>
+          <td>
+            <div class="actions-cell">
+              <button class="btn btn-secondary btn-sm" onclick="viewStudent('${s.id}')">👁️</button>
+              <button class="btn btn-primary btn-sm" onclick="editStudent('${s.id}')">✏️</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('')}
+    </tbody>
+  `;
+}
+
+function filterStudents() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const g = document.getElementById('filter-gender').value;
+  const filtered = appData.students.filter(s => {
+    const matchText = !q || s.nameKh.toLowerCase().includes(q) || (s.nameEn || '').toLowerCase().includes(q) || s.studentId.toLowerCase().includes(q);
+    const matchGender = !g || s.gender === g;
+    return matchText && matchGender;
+  });
+  document.getElementById('students-table').innerHTML = renderStudentsTableContent(filtered);
+}
+
+/* ========================================================
+   STUDENTS - ADD/EDIT FORM
+   ======================================================== */
+function renderStudentForm(student) {
+  const s = student || { id: null, studentId: '', nameKh: '', nameEn: '', gender: 'ប្រុស', dob: '', fromSchool: '', address: '', photo: '', parents: { fatherName: '', fatherJob: '', fatherPhone: '', motherName: '', motherJob: '', motherPhone: '', address: '' } };
+  const isEdit = !!student;
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">${isEdit ? 'កែប្រែសិស្ស' : 'បន្ថែមសិស្សថ្មី'}</h2>
+      <div class="page-actions">
+        <button class="btn btn-secondary" onclick="navigate('students-list')">← ត្រឡប់</button>
+      </div>
+    </div>
+
+    <form id="student-form" onsubmit="event.preventDefault(); saveStudent(${isEdit ? `'${s.id}'` : 'null'});">
+      <div class="card">
+        <h3 class="section-title">ព័ត៌មានសិស្ស</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>អត្តលេខ *</label>
+            <input type="text" name="studentId" required value="${escapeHtml(s.studentId)}">
+          </div>
+          <div class="form-group">
+            <label>ឈ្មោះខ្មែរ *</label>
+            <input type="text" name="nameKh" required value="${escapeHtml(s.nameKh)}">
+          </div>
+          <div class="form-group">
+            <label>ឈ្មោះអង់គ្លេស</label>
+            <input type="text" name="nameEn" value="${escapeHtml(s.nameEn)}">
+          </div>
+          <div class="form-group">
+            <label>ភេទ *</label>
+            <select name="gender" required>
+              <option value="ប្រុស" ${s.gender === 'ប្រុស' ? 'selected' : ''}>ប្រុស</option>
+              <option value="ស្រី" ${s.gender === 'ស្រី' ? 'selected' : ''}>ស្រី</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ថ្ងៃខែឆ្នាំកំណើត *</label>
+            <input type="date" name="dob" required value="${escapeHtml(s.dob)}">
+          </div>
+          <div class="form-group">
+            <label>មកពីសាលា</label>
+            <input type="text" name="fromSchool" value="${escapeHtml(s.fromSchool)}">
+          </div>
+          <div class="form-group full-width">
+            <label>ទីលំនៅបច្ចុប្បន្ន</label>
+            <input type="text" name="address" value="${escapeHtml(s.address)}">
+          </div>
+          <div class="form-group full-width">
+            <label>រូបថតសិស្ស</label>
+            <div class="photo-uploader" id="photo-uploader">
+              <input type="file" accept="image/*" id="photo-input" onchange="previewPhoto(event)" style="display: none;">
+              <input type="hidden" name="photo" id="photo-data" value="${s.photo || ''}">
+              <div class="photo-uploader-content" id="photo-uploader-content">
+                ${s.photo ? `
+                  <img src="${s.photo}" class="photo-preview-img" id="preview-img">
+                  <div class="photo-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('photo-input').click()">📷 ប្តូររូបថត</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="removePhoto()">🗑️ លុបរូប</button>
+                  </div>
+                ` : `
+                  <div class="photo-placeholder-big">
+                    <div class="photo-icon">📷</div>
+                    <div class="photo-hint">មិនទាន់មានរូបថត</div>
+                  </div>
+                  <button type="button" class="btn btn-primary" onclick="document.getElementById('photo-input').click()">📁 ជ្រើសរើសរូបថត</button>
+                  <small style="color: var(--text-secondary); margin-top: 8px;">JPG, PNG ឬ GIF · ទំហំអតិបរមា 500KB</small>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-title">ព័ត៌មានឪពុក</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ឈ្មោះឪពុក</label>
+            <input type="text" name="fatherName" value="${escapeHtml(s.parents.fatherName)}">
+          </div>
+          <div class="form-group">
+            <label>មុខរបរ</label>
+            <input type="text" name="fatherJob" value="${escapeHtml(s.parents.fatherJob)}">
+          </div>
+          <div class="form-group">
+            <label>លេខទូរសព្ទ</label>
+            <input type="tel" name="fatherPhone" value="${escapeHtml(s.parents.fatherPhone)}">
+          </div>
+        </div>
+
+        <h3 class="section-title">ព័ត៌មានម្តាយ</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ឈ្មោះម្តាយ</label>
+            <input type="text" name="motherName" value="${escapeHtml(s.parents.motherName)}">
+          </div>
+          <div class="form-group">
+            <label>មុខរបរ</label>
+            <input type="text" name="motherJob" value="${escapeHtml(s.parents.motherJob)}">
+          </div>
+          <div class="form-group">
+            <label>លេខទូរសព្ទ</label>
+            <input type="tel" name="motherPhone" value="${escapeHtml(s.parents.motherPhone)}">
+          </div>
+          <div class="form-group full-width">
+            <label>ទីលំនៅបច្ចុប្បន្នរបស់ឪពុកម្តាយ</label>
+            <input type="text" name="parentAddress" value="${escapeHtml(s.parents.address)}">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="submit" class="btn btn-primary">💾 រក្សាទុក</button>
+          <button type="button" class="btn btn-secondary" onclick="navigate('students-list')">បោះបង់</button>
+        </div>
+      </div>
+    </form>
+  `;
+}
+
+function previewPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 500 * 1024) {
+    showToast('រូបភាពធំជាង 500KB សូមប្រើរូបតូចជាង', true);
+    e.target.value = '';
+    return;
+  }
+  if (!file.type.startsWith('image/')) {
+    showToast('សូមជ្រើសរើសឯកសាររូបភាពតែប៉ុណ្ណោះ', true);
+    e.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    document.getElementById('photo-data').value = ev.target.result;
+    document.getElementById('photo-uploader-content').innerHTML = `
+      <img src="${ev.target.result}" class="photo-preview-img" id="preview-img">
+      <div class="photo-actions">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('photo-input').click()">📷 ប្តូររូបថត</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="removePhoto()">🗑️ លុបរូប</button>
+      </div>
+    `;
+    showToast('✅ បានផ្ទុករូបថត');
+  };
+  reader.readAsDataURL(file);
+}
+
+function removePhoto() {
+  if (!confirm('លុបរូបថតមែនទេ?')) return;
+  document.getElementById('photo-data').value = '';
+  document.getElementById('photo-input').value = '';
+  document.getElementById('photo-uploader-content').innerHTML = `
+    <div class="photo-placeholder-big">
+      <div class="photo-icon">📷</div>
+      <div class="photo-hint">មិនទាន់មានរូបថត</div>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="document.getElementById('photo-input').click()">📁 ជ្រើសរើសរូបថត</button>
+    <small style="color: var(--text-secondary); margin-top: 8px;">JPG, PNG ឬ GIF · ទំហំអតិបរមា 500KB</small>
+  `;
+}
+
+function saveStudent(editId) {
+  const f = document.getElementById('student-form');
+  const data = new FormData(f);
+  const student = {
+    id: editId || genId(),
+    studentId: data.get('studentId').trim(),
+    nameKh: data.get('nameKh').trim(),
+    nameEn: (data.get('nameEn') || '').trim(),
+    gender: data.get('gender'),
+    dob: data.get('dob'),
+    fromSchool: (data.get('fromSchool') || '').trim(),
+    address: (data.get('address') || '').trim(),
+    photo: data.get('photo') || '',
+    parents: {
+      fatherName: (data.get('fatherName') || '').trim(),
+      fatherJob: (data.get('fatherJob') || '').trim(),
+      fatherPhone: (data.get('fatherPhone') || '').trim(),
+      motherName: (data.get('motherName') || '').trim(),
+      motherJob: (data.get('motherJob') || '').trim(),
+      motherPhone: (data.get('motherPhone') || '').trim(),
+      address: (data.get('parentAddress') || '').trim()
+    }
+  };
+
+  if (editId) {
+    const idx = appData.students.findIndex(x => x.id === editId);
+    if (idx >= 0) appData.students[idx] = student;
+  } else {
+    appData.students.push(student);
+  }
+  saveData();
+  showToast(editId ? '✅ កែប្រែសិស្សដោយជោគជ័យ' : '✅ បន្ថែមសិស្សដោយជោគជ័យ');
+  navigate('students-list');
+}
+
+function editStudent(id) {
+  const s = appData.students.find(x => x.id === id);
+  if (s) renderStudentForm(s);
+}
+
+function deleteStudent(id) {
+  const s = appData.students.find(x => x.id === id);
+  if (!s) return;
+  if (!confirm(`លុបសិស្ស "${s.nameKh}" មែនទេ?`)) return;
+  appData.students = appData.students.filter(x => x.id !== id);
+  delete appData.exams[id];
+  Object.keys(appData.attendance).forEach(d => { delete appData.attendance[d][id]; });
+  saveData();
+  showToast('🗑️ លុបសិស្សដោយជោគជ័យ');
+  renderStudentsList();
+}
+
+function viewStudent(id) {
+  const s = appData.students.find(x => x.id === id);
+  if (!s) return;
+  openModal(`
+    <div class="modal-header">
+      <h2 class="modal-title">ព័ត៌មានសិស្ស</h2>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div style="display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start;">
+      <div>
+        ${s.photo ? `<img src="${s.photo}" style="width: 140px; height: 140px; border-radius: 12px; object-fit: cover; border: 3px solid var(--accent-light);">` :
+        `<div style="width: 140px; height: 140px; border-radius: 12px; background: var(--accent-light); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--accent-dark); font-weight: 700;">${escapeHtml((s.nameKh || '?')[0])}</div>`}
+      </div>
+      <div>
+        <h3 style="font-family: 'Noto Serif Khmer', serif; color: var(--accent-dark); margin-bottom: 8px;">${escapeHtml(s.nameKh)}</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 12px;">${escapeHtml(s.nameEn)}</p>
+        <p><strong>អត្តលេខ:</strong> ${escapeHtml(s.studentId)}</p>
+        <p><strong>ភេទ:</strong> ${escapeHtml(s.gender)}</p>
+        <p><strong>ថ្ងៃកំណើត:</strong> ${escapeHtml(s.dob)}</p>
+        <p><strong>មកពីសាលា:</strong> ${escapeHtml(s.fromSchool || '-')}</p>
+        <p><strong>ទីលំនៅ:</strong> ${escapeHtml(s.address || '-')}</p>
+      </div>
+    </div>
+    <h3 class="section-title">ឪពុក</h3>
+    <p><strong>ឈ្មោះ:</strong> ${escapeHtml(s.parents.fatherName || '-')} | <strong>មុខរបរ:</strong> ${escapeHtml(s.parents.fatherJob || '-')} | <strong>ទូរសព្ទ:</strong> ${escapeHtml(s.parents.fatherPhone || '-')}</p>
+    <h3 class="section-title">ម្តាយ</h3>
+    <p><strong>ឈ្មោះ:</strong> ${escapeHtml(s.parents.motherName || '-')} | <strong>មុខរបរ:</strong> ${escapeHtml(s.parents.motherJob || '-')} | <strong>ទូរសព្ទ:</strong> ${escapeHtml(s.parents.motherPhone || '-')}</p>
+    <p><strong>ទីលំនៅឪពុកម្តាយ:</strong> ${escapeHtml(s.parents.address || '-')}</p>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeModal(); editStudent('${s.id}')">✏️ កែប្រែ</button>
+      <button class="btn btn-secondary" onclick="closeModal()">បិទ</button>
+    </div>
+  `);
+}
+
+/* ========================================================
+   STUDENTS - PRINT
+   ======================================================== */
+function renderStudentsPrint() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header no-print">
+      <h2 class="page-title">ព្រីនបញ្ជីសិស្ស</h2>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ ព្រីន</button>
+        <button class="btn btn-secondary" onclick="navigate('students-list')">← ត្រឡប់</button>
+      </div>
+    </div>
+
+    ${printHeader(`បញ្ជីសិស្សថ្នាក់ទី ${appData.settings.className}`, `ឆ្នាំសិក្សា ${appData.settings.schoolYear}`)}
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ល.រ</th>
+            <th>អត្តលេខ</th>
+            <th>ឈ្មោះខ្មែរ</th>
+            <th>ឈ្មោះអង់គ្លេស</th>
+            <th>ភេទ</th>
+            <th>ថ្ងៃកំណើត</th>
+            <th>ឈ្មោះឪពុក</th>
+            <th>ឈ្មោះម្តាយ</th>
+            <th>ទូរសព្ទ</th>
+            <th>ទីលំនៅ</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${appData.students.length === 0 ? '<tr><td colspan="10" class="text-center">មិនទាន់មានសិស្ស</td></tr>' :
+          appData.students.map((s, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${escapeHtml(s.studentId)}</td>
+              <td>${escapeHtml(s.nameKh)}</td>
+              <td>${escapeHtml(s.nameEn)}</td>
+              <td>${escapeHtml(s.gender)}</td>
+              <td>${escapeHtml(s.dob)}</td>
+              <td>${escapeHtml(s.parents.fatherName)}</td>
+              <td>${escapeHtml(s.parents.motherName)}</td>
+              <td>${escapeHtml(s.parents.fatherPhone || s.parents.motherPhone)}</td>
+              <td>${escapeHtml(s.address)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ========================================================
+   ATTENDANCE - DAILY
+   ======================================================== */
+function renderAttendanceDaily() {
+  const today = todayStr();
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">អវត្តមានប្រចាំថ្ងៃ</h2>
+      <div class="page-actions">
+        <input type="date" id="att-date" value="${today}" onchange="renderAttendanceList()">
+        <button class="btn btn-success" onclick="markAllPresent()">✅ ទាំងអស់មកដល់</button>
+      </div>
+    </div>
+    <div class="info-banner">
+      💡 ចុចលើប៊ូតុង "មកដល់" (✓), "អវត្តមាន" (✗), ឬ "សុំច្បាប់" (P) សម្រាប់សិស្សម្នាក់ៗ
+    </div>
+    <div id="attendance-list"></div>
+  `;
+  renderAttendanceList();
+}
+
+function renderAttendanceList() {
+  const date = document.getElementById('att-date').value;
+  const dayAtt = appData.attendance[date] || {};
+
+  if (appData.students.length === 0) {
+    document.getElementById('attendance-list').innerHTML = '<div class="card"><div class="empty-state"><div class="icon">👥</div>មិនទាន់មានសិស្ស</div></div>';
+    return;
+  }
+
+  document.getElementById('attendance-list').innerHTML = `
+    <div class="attendance-grid">
+      ${appData.students.map(s => {
+        const status = dayAtt[s.id] || 'present';
+        return `
+          <div class="attendance-row">
+            ${s.photo ? `<img src="${s.photo}" class="student-photo">` : `<div class="photo-placeholder">${escapeHtml((s.nameKh || '?')[0])}</div>`}
+            <div class="info">
+              <div class="name">${escapeHtml(s.nameKh)}</div>
+              <div class="id">${escapeHtml(s.studentId)}</div>
+            </div>
+            <div class="att-buttons">
+              <button class="att-btn present ${status === 'present' ? 'active' : ''}" onclick="setAttendance('${s.id}', 'present')" title="មកដល់">✓</button>
+              <button class="att-btn absent ${status === 'absent' ? 'active' : ''}" onclick="setAttendance('${s.id}', 'absent')" title="អវត្តមាន">✗</button>
+              <button class="att-btn permission ${status === 'permission' ? 'active' : ''}" onclick="setAttendance('${s.id}', 'permission')" title="សុំច្បាប់">P</button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function setAttendance(studentId, status) {
+  const date = document.getElementById('att-date').value;
+  if (!appData.attendance[date]) appData.attendance[date] = {};
+  appData.attendance[date][studentId] = status;
+  saveData();
+  renderAttendanceList();
+}
+
+function markAllPresent() {
+  const date = document.getElementById('att-date').value;
+  if (!appData.attendance[date]) appData.attendance[date] = {};
+  appData.students.forEach(s => { appData.attendance[date][s.id] = 'present'; });
+  saveData();
+  showToast('✅ កំណត់ទាំងអស់ថាមកដល់');
+  renderAttendanceList();
+}
+
+/* ========================================================
+   ATTENDANCE - MONTHLY SUMMARY
+   ======================================================== */
+function renderAttendanceMonthly() {
+  const now = new Date();
+  const defaultMonth = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">សរុបអវត្តប្រចាំខែ</h2>
+      <div class="page-actions">
+        <input type="month" id="month-input" value="${defaultMonth}" onchange="renderMonthlyStats()">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ ព្រីន</button>
+      </div>
+    </div>
+    <div id="monthly-stats"></div>
+  `;
+  renderMonthlyStats();
+}
+
+function getAttendanceCount(studentId, startDate, endDate) {
+  let absent = 0, permission = 0;
+  Object.keys(appData.attendance).forEach(d => {
+    if (d >= startDate && d <= endDate) {
+      const status = appData.attendance[d][studentId];
+      if (status === 'absent') absent++;
+      else if (status === 'permission') permission++;
+    }
+  });
+  return { absent, permission, total: absent + permission };
+}
+
+function renderMonthlyStats() {
+  const month = document.getElementById('month-input').value;
+  const [year, m] = month.split('-');
+  const startDate = `${year}-${m}-01`;
+  const lastDay = new Date(parseInt(year), parseInt(m), 0).getDate();
+  const endDate = `${year}-${m}-${String(lastDay).padStart(2,'0')}`;
+
+  document.getElementById('monthly-stats').innerHTML = `
+    ${printHeader(`សរុបអវត្តមានប្រចាំខែ ${m}/${year}`, `ថ្នាក់ទី ${appData.settings.className}`)}
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ល.រ</th>
+            <th>អត្តលេខ</th>
+            <th>ឈ្មោះ</th>
+            <th>ភេទ</th>
+            <th>អវត្តមាន</th>
+            <th>សុំច្បាប់</th>
+            <th>សរុប</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${appData.students.map((s, i) => {
+            const c = getAttendanceCount(s.id, startDate, endDate);
+            return `
+              <tr>
+                <td>${i+1}</td>
+                <td>${escapeHtml(s.studentId)}</td>
+                <td>${escapeHtml(s.nameKh)}</td>
+                <td>${escapeHtml(s.gender)}</td>
+                <td class="text-center text-danger">${c.absent}</td>
+                <td class="text-center text-warning">${c.permission}</td>
+                <td class="text-center"><strong>${c.total}</strong></td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ========================================================
+   ATTENDANCE - SEMESTER & YEARLY
+   ======================================================== */
+function renderAttendanceSemester() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">សរុបអវត្តប្រចាំឆមាស</h2>
+      <div class="page-actions">
+        <select id="sem-select" onchange="renderSemesterStats()">
+          <option value="1">ឆមាសទី ១</option>
+          <option value="2">ឆមាសទី ២</option>
+        </select>
+        <input type="number" id="sem-year" value="${new Date().getFullYear()}" min="2020" max="2099" onchange="renderSemesterStats()">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ ព្រីន</button>
+      </div>
+    </div>
+    <div class="info-banner">💡 ឆមាសទី១ = ខែ ១០, ១១, ១២ (៣ខែ) | ឆមាសទី២ = ខែ ១, ២, ៣ (៣ខែ)</div>
+    <div id="semester-stats"></div>
+  `;
+  renderSemesterStats();
+}
+
+function renderSemesterStats() {
+  const sem = document.getElementById('sem-select').value;
+  const year = parseInt(document.getElementById('sem-year').value);
+  // ឆមាសទី១: ខែ ១០-១២ ឆ្នាំចាប់ផ្តើម
+  // ឆមាសទី២: ខែ ១-៣ ឆ្នាំបន្ទាប់
+  let startDate, endDate, label;
+  if (sem === '1') {
+    startDate = `${year}-10-01`;
+    endDate = `${year}-12-31`;
+    label = `ឆមាសទី ១ (តុលា ${year} - ធ្នូ ${year})`;
+  } else {
+    startDate = `${year+1}-01-01`;
+    endDate = `${year+1}-03-31`;
+    label = `ឆមាសទី ២ (មករា ${year+1} - មីនា ${year+1})`;
+  }
+
+  document.getElementById('semester-stats').innerHTML = `
+    ${printHeader(`សរុបអវត្តមាន${label}`, `ថ្នាក់ទី ${appData.settings.className}`)}
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ល.រ</th>
+            <th>អត្តលេខ</th>
+            <th>ឈ្មោះ</th>
+            <th>ភេទ</th>
+            <th>អវត្តមាន</th>
+            <th>សុំច្បាប់</th>
+            <th>សរុប</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${appData.students.map((s, i) => {
+            const c = getAttendanceCount(s.id, startDate, endDate);
+            return `
+              <tr>
+                <td>${i+1}</td>
+                <td>${escapeHtml(s.studentId)}</td>
+                <td>${escapeHtml(s.nameKh)}</td>
+                <td>${escapeHtml(s.gender)}</td>
+                <td class="text-center text-danger">${c.absent}</td>
+                <td class="text-center text-warning">${c.permission}</td>
+                <td class="text-center"><strong>${c.total}</strong></td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderAttendanceYearly() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">សរុបអវត្តប្រចាំឆ្នាំ</h2>
+      <div class="page-actions">
+        <input type="number" id="year-input" value="${new Date().getFullYear()}" min="2020" max="2099" onchange="renderYearlyStats()">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ ព្រីន</button>
+      </div>
+    </div>
+    <div class="info-banner">💡 ឆ្នាំសិក្សា = ឆមាសទី១ + ឆមាសទី២</div>
+    <div id="yearly-stats"></div>
+  `;
+  renderYearlyStats();
+}
+
+function renderYearlyStats() {
+  const year = parseInt(document.getElementById('year-input').value);
+  const sem1Start = `${year}-10-01`;
+  const sem1End = `${year}-12-31`;
+  const sem2Start = `${year+1}-01-01`;
+  const sem2End = `${year+1}-03-31`;
+
+  document.getElementById('yearly-stats').innerHTML = `
+    ${printHeader(`សរុបអវត្តមានប្រចាំឆ្នាំ ${year}-${year+1}`, `ថ្នាក់ទី ${appData.settings.className}`)}
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">ល.រ</th>
+            <th rowspan="2">អត្តលេខ</th>
+            <th rowspan="2">ឈ្មោះ</th>
+            <th rowspan="2">ភេទ</th>
+            <th colspan="2">ឆមាសទី ១</th>
+            <th colspan="2">ឆមាសទី ២</th>
+            <th colspan="2">សរុបឆ្នាំ</th>
+          </tr>
+          <tr>
+            <th>អវត្ត</th>
+            <th>ច្បាប់</th>
+            <th>អវត្ត</th>
+            <th>ច្បាប់</th>
+            <th>អវត្ត</th>
+            <th>ច្បាប់</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${appData.students.map((s, i) => {
+            const s1 = getAttendanceCount(s.id, sem1Start, sem1End);
+            const s2 = getAttendanceCount(s.id, sem2Start, sem2End);
+            return `
+              <tr>
+                <td>${i+1}</td>
+                <td>${escapeHtml(s.studentId)}</td>
+                <td>${escapeHtml(s.nameKh)}</td>
+                <td>${escapeHtml(s.gender)}</td>
+                <td class="text-center text-danger">${s1.absent}</td>
+                <td class="text-center text-warning">${s1.permission}</td>
+                <td class="text-center text-danger">${s2.absent}</td>
+                <td class="text-center text-warning">${s2.permission}</td>
+                <td class="text-center text-danger"><strong>${s1.absent + s2.absent}</strong></td>
+                <td class="text-center text-warning"><strong>${s1.permission + s2.permission}</strong></td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ========================================================
+   SUBJECTS MANAGEMENT
+   ======================================================== */
+function renderSubjectsManage() {
+  const totalCoef = appData.subjects.reduce((sum, s) => sum + (s.coefficient || 1), 0);
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">គ្រប់គ្រងមុខវិជ្ជា</h2>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="openSubjectForm()">➕ បន្ថែមមុខវិជ្ជា</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">មុខវិជ្ជាសរុប</div>
+        <div class="stat-value">${appData.subjects.length}</div>
+      </div>
+      <div class="stat-card" style="border-left-color: var(--success);">
+        <div class="stat-label">មេគុណសរុប</div>
+        <div class="stat-value">${totalCoef}</div>
+      </div>
+    </div>
+
+    <div class="info-banner">
+      💡 <strong>ពិន្ទុអតិបរមា</strong>: ពិន្ទុខ្ពស់បំផុតដែលសិស្សអាចទទួលបាន (ឧ. ១០០, ៥០, ២០)<br>
+      💡 <strong>មេគុណ</strong>: តម្លៃសារៈសំខាន់នៃមុខវិជ្ជា (ឧ. គណិត = ៣, កីឡា = ១)។ មុខវិជ្ជាមេគុណធំមានឥទ្ធិពលច្រើនលើមធ្យមភាគ។
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">បញ្ជីមុខវិជ្ជា</h3>
+      <div class="table-wrapper" style="box-shadow: none;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 60px;">ល.រ</th>
+              <th>ឈ្មោះមុខវិជ្ជា</th>
+              <th class="text-center">ពិន្ទុអតិបរមា</th>
+              <th class="text-center">មេគុណ</th>
+              <th style="width: 240px;">សកម្មភាព</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${appData.subjects.length === 0 ?
+              '<tr><td colspan="5" class="text-center" style="padding: 40px;">មិនទាន់មានមុខវិជ្ជា</td></tr>' :
+              appData.subjects.map((sub, i) => `
+                <tr>
+                  <td>${i+1}</td>
+                  <td><strong>${escapeHtml(sub.name)}</strong></td>
+                  <td class="text-center"><span class="badge" style="background: var(--accent-light); color: var(--accent-dark);">${sub.maxScore}</span></td>
+                  <td class="text-center"><span class="badge" style="background: var(--success); color: #fff;">×${sub.coefficient}</span></td>
+                  <td>
+                    <div class="actions-cell">
+                      <button class="btn btn-secondary btn-sm" onclick="moveSubject(${i}, -1)" ${i === 0 ? 'disabled' : ''} title="ឡើងលើ">⬆️</button>
+                      <button class="btn btn-secondary btn-sm" onclick="moveSubject(${i}, 1)" ${i === appData.subjects.length - 1 ? 'disabled' : ''} title="ចុះក្រោម">⬇️</button>
+                      <button class="btn btn-primary btn-sm" onclick="openSubjectForm(${i})">✏️ កែ</button>
+                      <button class="btn btn-danger btn-sm" onclick="deleteSubject(${i})">🗑️ លុប</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openSubjectForm(index) {
+  const isEdit = index !== undefined;
+  const sub = isEdit ? appData.subjects[index] : { name: '', maxScore: 100, coefficient: 1 };
+  openModal(`
+    <div class="modal-header">
+      <h2 class="modal-title">${isEdit ? 'កែប្រែមុខវិជ្ជា' : 'បន្ថែមមុខវិជ្ជាថ្មី'}</h2>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <form id="subject-form" onsubmit="event.preventDefault(); saveSubject(${isEdit ? index : 'null'});">
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>ឈ្មោះមុខវិជ្ជា *</label>
+          <input type="text" name="name" required value="${escapeHtml(sub.name)}" placeholder="ឧ. គណិតវិទ្យា" autofocus>
+        </div>
+        <div class="form-group">
+          <label>ពិន្ទុអតិបរមា *</label>
+          <input type="number" name="maxScore" required value="${sub.maxScore}" min="1" max="1000" step="1">
+          <small style="color: var(--text-secondary); margin-top: 4px;">ឧ. ១០០, ៥០, ២០</small>
+        </div>
+        <div class="form-group">
+          <label>មេគុណ *</label>
+          <input type="number" name="coefficient" required value="${sub.coefficient}" min="1" max="10" step="1">
+          <small style="color: var(--text-secondary); margin-top: 4px;">ឧ. ៣ = សំខាន់ខ្លាំង, ១ = ធម្មតា</small>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">បោះបង់</button>
+        <button type="submit" class="btn btn-primary">💾 រក្សាទុក</button>
+      </div>
+    </form>
+  `);
+}
+
+function saveSubject(editIndex) {
+  const form = document.getElementById('subject-form');
+  const data = new FormData(form);
+  const name = data.get('name').trim();
+  const maxScore = parseInt(data.get('maxScore'));
+  const coefficient = parseInt(data.get('coefficient'));
+
+  if (!name) { showToast('សូមបញ្ចូលឈ្មោះមុខវិជ្ជា', true); return; }
+  if (maxScore < 1) { showToast('ពិន្ទុអតិបរមាត្រូវធំជាង ០', true); return; }
+  if (coefficient < 1) { showToast('មេគុណត្រូវធំជាង ០', true); return; }
+
+  // ពិនិត្យឈ្មោះមិនស្ទួន
+  const duplicateIdx = appData.subjects.findIndex(s => s.name === name);
+  if (duplicateIdx >= 0 && duplicateIdx !== editIndex) {
+    showToast('មុខវិជ្ជានេះមានរួចហើយ', true);
+    return;
+  }
+
+  if (editIndex !== null && editIndex !== undefined) {
+    const oldName = appData.subjects[editIndex].name;
+    // ផ្ទេរពិន្ទុពីឈ្មោះចាស់ទៅឈ្មោះថ្មី (បើឈ្មោះប្តូរ)
+    if (oldName !== name) {
+      Object.keys(appData.exams).forEach(sid => {
+        if (appData.exams[sid][oldName]) {
+          appData.exams[sid][name] = appData.exams[sid][oldName];
+          delete appData.exams[sid][oldName];
+        }
+      });
+    }
+    appData.subjects[editIndex] = { name, maxScore, coefficient };
+    showToast('✅ កែប្រែដោយជោគជ័យ');
+  } else {
+    appData.subjects.push({ name, maxScore, coefficient });
+    showToast('✅ បន្ថែមមុខវិជ្ជា "' + name + '" ដោយជោគជ័យ');
+  }
+
+  saveData();
+  closeModal();
+  renderSubjectsManage();
+}
+
+function deleteSubject(index) {
+  const sub = appData.subjects[index];
+  if (!confirm(`លុបមុខវិជ្ជា "${sub.name}" មែនទេ?\n\nការនេះនឹងលុបពិន្ទុទាំងអស់នៃមុខវិជ្ជានេះសម្រាប់សិស្សគ្រប់រូប។`)) return;
+  Object.keys(appData.exams).forEach(sid => {
+    if (appData.exams[sid][sub.name]) {
+      delete appData.exams[sid][sub.name];
+    }
+  });
+  appData.subjects.splice(index, 1);
+  saveData();
+  showToast('🗑️ លុបមុខវិជ្ជារួចរាល់');
+  renderSubjectsManage();
+}
+
+function moveSubject(index, direction) {
+  const newIndex = index + direction;
+  if (newIndex < 0 || newIndex >= appData.subjects.length) return;
+  [appData.subjects[index], appData.subjects[newIndex]] = [appData.subjects[newIndex], appData.subjects[index]];
+  saveData();
+  renderSubjectsManage();
+}
+
+/* ========================================================
+   EXAMS - MONTHLY
+   ======================================================== */
+function getExamData(studentId, subject) {
+  if (!appData.exams[studentId]) appData.exams[studentId] = {};
+  if (!appData.exams[studentId][subject]) {
+    appData.exams[studentId][subject] = { m1: '', m2: '', m3: '', sem1: '', m4: '', m5: '', m6: '', sem2: '' };
+  }
+  return appData.exams[studentId][subject];
+}
+
+function setExamData(studentId, subject, field, value) {
+  const data = getExamData(studentId, subject);
+  data[field] = value === '' ? '' : parseFloat(value);
+  saveData();
+}
+
+function calcAvg(values) {
+  const nums = values.filter(v => v !== '' && !isNaN(parseFloat(v))).map(parseFloat);
+  if (nums.length === 0) return '';
+  return (nums.reduce((a,b) => a+b, 0) / nums.length).toFixed(2);
+}
+
+function renderExamMonthly() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">ប្រឡងប្រចាំខែ</h2>
+      <div class="page-actions">
+        <select id="month-num" onchange="renderMonthlyExamTable()">
+          <option value="m1">ខែទី ១</option>
+          <option value="m2">ខែទី ២</option>
+          <option value="m3">ខែទី ៣</option>
+          <option value="m4">ខែទី ៤</option>
+          <option value="m5">ខែទី ៥</option>
+          <option value="m6">ខែទី ៦</option>
+        </select>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ ព្រីន</button>
+      </div>
+    </div>
+    <div class="info-banner">
+      💡 បញ្ចូលពិន្ទុគ្រប់មុខវិជ្ជានៅក្នុងតារាងតែមួយ។ ចុច <kbd>Tab</kbd> ឬ <kbd>Enter</kbd> ដើម្បីផ្លាស់ប្ដូរប្រអប់។ <br>
+      📊 <strong>ពិន្ទុសរុប</strong> = Σ(ពិន្ទុ) | <strong>មេគុណសរុប</strong> = មេគុណនៃមុខវិជ្ជាដែលបាន​បញ្ចូលពិន្ទុ (បង្ហាញពណ៌ក្រហមនៅពេលបាត់​មុខវិជ្ជា) | <strong>មធ្យមភាគ</strong> = ពិន្ទុសរុប ÷ មេគុណសរុប
+    </div>
+    <div id="exam-table"></div>
+  `;
+  renderMonthlyExamTable();
+}
+
+function renderMonthlyExamTable() {
+  const monthField = document.getElementById('month-num').value;
+  const monthLabels = { m1: 'ខែទី១', m2: 'ខែទី២', m3: 'ខែទី៣', m4: 'ខែទី៤', m5: 'ខែទី៥', m6: 'ខែទី៦' };
+  const totalCoef = appData.subjects.reduce((sum, s) => sum + (s.coefficient || 1), 0);
+
+  if (appData.subjects.length === 0) {
+    document.getElementById('exam-table').innerHTML = `
+      <div class="card"><div class="empty-state"><div class="icon">📚</div>មិនទាន់មានមុខវិជ្ជា<br><br>
+        <button class="btn btn-primary" onclick="navigate('subjects-manage')">បន្ថែមមុខវិជ្ជា</button>
+      </div></div>`;
+    return;
+  }
+  if (appData.students.length === 0) {
+    document.getElementById('exam-table').innerHTML = `<div class="card"><div class="empty-state"><div class="icon">👥</div>មិនទាន់មានសិស្ស</div></div>`;
+    return;
+  }
+
+  // គណនាពិន្ទុសិស្សគ្រប់រូប
+  const studentsWithStats = appData.students.map((s, idx) => {
+    const scoresBySubject = appData.subjects.map(sub => {
+      const data = getExamData(s.id, sub.name);
+      return data[monthField];
+    });
+    // ពិន្ទុសរុប = ផលបូកនៃពិន្ទុគ្រប់មុខវិជ្ជា
+    // មធ្យមភាគ = ពិន្ទុសរុប ÷ មេគុណសរុប
+    let total = 0;
+    let coefSum = 0;
+    let hasAny = false;
+    appData.subjects.forEach((sub, i) => {
+      const val = scoresBySubject[i];
+      if (val !== '' && val !== null && val !== undefined && !isNaN(parseFloat(val))) {
+        total += parseFloat(val);
+        coefSum += sub.coefficient;
+        hasAny = true;
+      }
+    });
+    const avg = coefSum > 0 ? total / coefSum : null;
+    return {
+      student: s, index: idx, scoresBySubject,
+      total: hasAny ? total : null,
+      coefSum: hasAny ? coefSum : null,
+      avg, hasAny
+    };
+  });
+
+  // ចំណាត់ថ្នាក់
+  const ranked = [...studentsWithStats].filter(x => x.avg !== null).sort((a,b) => b.avg - a.avg);
+  const rankMap = {};
+  ranked.forEach((x, i) => { rankMap[x.student.id] = i + 1; });
+
+  document.getElementById('exam-table').innerHTML = `
+    ${printHeader(`ពិន្ទុប្រឡង${monthLabels[monthField]} - ថ្នាក់ទី ${appData.settings.className}`, `ឆ្នាំសិក្សា ${appData.settings.schoolYear} | មុខវិជ្ជា ${appData.subjects.length} | មេគុណសរុប ${totalCoef}`)}
+    <div class="table-wrapper">
+      <table class="compact-table monthly-grade-table">
+        <thead>
+          <tr>
+            <th style="min-width: 40px;">ល.រ</th>
+            <th style="min-width: 80px;">អត្តលេខ</th>
+            <th style="min-width: 130px;">ឈ្មោះ</th>
+            <th style="min-width: 50px;">ភេទ</th>
+            ${appData.subjects.map(sub => `
+              <th style="min-width: 75px;">
+                ${escapeHtml(sub.name)}
+                <br><small style="font-weight:400; opacity:0.85;">/${sub.maxScore} ×${sub.coefficient}</small>
+              </th>
+            `).join('')}
+            <th class="grade-avg" style="min-width: 90px;">ពិន្ទុសរុប<br><small style="font-weight:400; opacity:0.85;">Σ(ពិន្ទុ)</small></th>
+            <th class="grade-avg" style="min-width: 80px;">មេគុណសរុប<br><small style="font-weight:400; opacity:0.85;">(បច្ចុប្បន្ន)</small></th>
+            <th class="grade-avg" style="min-width: 85px;">មធ្យមភាគ<br><small style="font-weight:400; opacity:0.85;">សរុប÷មេគុណសរុប</small></th>
+            <th style="min-width: 70px;">ចំណាត់ថ្នាក់</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${studentsWithStats.map(x => `
+            <tr>
+              <td>${x.index + 1}</td>
+              <td>${escapeHtml(x.student.studentId)}</td>
+              <td>${escapeHtml(x.student.nameKh)}</td>
+              <td>${escapeHtml(x.student.gender)}</td>
+              ${appData.subjects.map((sub, i) => `
+                <td class="grade-cell">
+                  <input type="number" min="0" max="${sub.maxScore}" step="0.25" class="grade-input grade-input-sm" 
+                    value="${x.scoresBySubject[i]}" 
+                    data-student="${x.student.id}" data-subject="${escapeHtml(sub.name)}" data-field="${monthField}"
+                    onchange="onGradeChange(this)">
+                </td>
+              `).join('')}
+              <td class="grade-cell grade-avg">${x.total !== null ? x.total.toFixed(2) : ''}</td>
+              <td class="grade-cell grade-avg" style="${x.coefSum !== null && x.coefSum < totalCoef ? 'color: var(--danger);' : ''}">${x.coefSum !== null ? x.coefSum : ''}${x.coefSum !== null && x.coefSum < totalCoef ? `<br><small style="font-weight:400;">(/${totalCoef})</small>` : ''}</td>
+              <td class="grade-cell grade-avg">${x.avg !== null ? x.avg.toFixed(2) : ''}</td>
+              <td class="grade-cell"><strong>${rankMap[x.student.id] || '-'}</strong></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  // ភ្ជាប់ keyboard navigation (Enter = down, ផ្លាស់ប្ដូរទៅប្រអប់បន្ទាប់)
+  attachGradeKeyNav();
+}
+
+// រក្សាពិន្ទុ + ធ្វើបច្ចុប្បន្នភាពតែជួរនៃសិស្សនោះ (មិន re-render ទាំងស្រុង​ - រក្សា focus)
+function onGradeChange(input) {
+  const studentId = input.dataset.student;
+  const subject = input.dataset.subject;
+  const field = input.dataset.field;
+  setExamData(studentId, subject, field, input.value);
+  updateMonthlyRowTotals(studentId, field);
+  // ធ្វើបច្ចុប្បន្នភាពចំណាត់ថ្នាក់ទាំងអស់ ព្រោះការផ្លាស់ប្ដូរអាចប៉ះពាល់​ rank
+  updateAllRanks(field);
+}
+
+function updateMonthlyRowTotals(studentId, monthField) {
+  let total = 0;
+  let coefSum = 0;
+  let hasAny = false;
+  const totalCoef = appData.subjects.reduce((sum, s) => sum + s.coefficient, 0);
+  appData.subjects.forEach(sub => {
+    const data = getExamData(studentId, sub.name);
+    const val = data[monthField];
+    if (val !== '' && val !== null && val !== undefined && !isNaN(parseFloat(val))) {
+      total += parseFloat(val);
+      coefSum += sub.coefficient;
+      hasAny = true;
+    }
+  });
+  const row = document.querySelector(`input[data-student="${studentId}"][data-field="${monthField}"]`)?.closest('tr');
+  if (!row) return;
+  const cells = row.querySelectorAll('td');
+  // ៤ cells ចុងក្រោយ៖ ពិន្ទុសរុប, មេគុណសរុប, មធ្យមភាគ, ចំណាត់ថ្នាក់
+  cells[cells.length - 4].textContent = hasAny ? total.toFixed(2) : '';
+  // មេគុណសរុប
+  const coefCell = cells[cells.length - 3];
+  if (hasAny) {
+    if (coefSum < totalCoef) {
+      coefCell.style.color = 'var(--danger)';
+      coefCell.innerHTML = `${coefSum}<br><small style="font-weight:400;">(/${totalCoef})</small>`;
+    } else {
+      coefCell.style.color = '';
+      coefCell.innerHTML = `${coefSum}`;
+    }
+  } else {
+    coefCell.style.color = '';
+    coefCell.innerHTML = '';
+  }
+  cells[cells.length - 2].textContent = hasAny && coefSum > 0 ? (total / coefSum).toFixed(2) : '';
+}
+
+function updateAllRanks(monthField) {
+  const list = appData.students.map(s => {
+    let total = 0, coef = 0, hasAny = false;
+    appData.subjects.forEach(sub => {
+      const data = getExamData(s.id, sub.name);
+      const val = data[monthField];
+      if (val !== '' && val !== null && !isNaN(parseFloat(val))) {
+        total += parseFloat(val);
+        coef += sub.coefficient;
+        hasAny = true;
+      }
+    });
+    return { id: s.id, avg: hasAny && coef > 0 ? total / coef : null };
+  });
+  const ranked = [...list].filter(x => x.avg !== null).sort((a,b) => b.avg - a.avg);
+  const rankMap = {};
+  ranked.forEach((x, i) => { rankMap[x.id] = i + 1; });
+
+  appData.students.forEach(s => {
+    const row = document.querySelector(`input[data-student="${s.id}"][data-field="${monthField}"]`)?.closest('tr');
+    if (row) {
+      const cells = row.querySelectorAll('td');
+      cells[cells.length - 1].innerHTML = `<strong>${rankMap[s.id] || '-'}</strong>`;
+    }
+  });
+}
+
+// Keyboard navigation: Enter = ចុះក្រោម | Tab = ស្ដាំ (browser default)
+function attachGradeKeyNav() {
+  const table = document.querySelector('.monthly-grade-table');
+  if (!table) return;
+  const inputs = Array.from(table.querySelectorAll('input.grade-input'));
+  inputs.forEach((inp, idx) => {
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        // រកប្រអប់​ខាងក្រោម (same column, next row)
+        const cellIdx = inp.closest('td').cellIndex;
+        const tr = inp.closest('tr');
+        const nextTr = tr.nextElementSibling;
+        if (nextTr) {
+          const nextInput = nextTr.cells[cellIdx]?.querySelector('input');
+          if (nextInput) { nextInput.focus(); nextInput.select(); }
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const cellIdx = inp.closest('td').cellIndex;
+        const tr = inp.closest('tr');
+        const nextTr = tr.nextElementSibling;
+        if (nextTr) {
+          const nextInput = nextTr.cells[cellIdx]?.querySelector('input');
+          if (nextInput) { nextInput.focus(); nextInput.select(); }
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const cellIdx = inp.closest('td').cellIndex;
+        const tr = inp.closest('tr');
+        const prevTr = tr.previousElementSibling;
+        if (prevTr) {
+          const prevInput = prevTr.cells[cellIdx]?.querySelector('input');
+          if (prevInput) { prevInput.focus(); prevInput.select(); }
+        }
+      }
+    });
+    // Auto-select on focus
+    inp.addEventListener('focus', () => inp.select());
+  });
+}
+
+/* ========================================================
+   EXAMS - SEMESTER
+   ======================================================== */
+/* ========================================================
+   EXAMS - 3 MONTHS AVERAGE
+   ======================================================== */
+// Helper: គណនាមធ្យមភាគនៃសិស្សម្នាក់ក្នុងខែណាមួយ (ដូចគ្នាទៅនឹង​ប្រឡង​ប្រចាំខែ)
+function getMonthlyAverage(studentId, monthField) {
+  let total = 0, coefSum = 0, hasAny = false;
+  appData.subjects.forEach(sub => {
+    const data = getExamData(studentId, sub.name);
+    const val = data[monthField];
+    if (val !== '' && val !== null && val !== undefined && !isNaN(parseFloat(val))) {
+      total += parseFloat(val);
+      coefSum += sub.coefficient;
+      hasAny = true;
+    }
+  });
+  return hasAny && coefSum > 0 ? total / coefSum : null;
+}
+
+function renderExam3Months(period) {
+  // period 1 = ខែ ១,២,៣ | period 2 = ខែ ៤,៥,៦
+  const months = period === 1 ? ['m1', 'm2', 'm3'] : ['m4', 'm5', 'm6'];
+  const monthLabels = period === 1 ? ['ខែទី១', 'ខែទី២', 'ខែទី៣'] : ['ខែទី៤', 'ខែទី៥', 'ខែទី៦'];
+  const periodLabel = `៣ខែលើកទី ${period}`;
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">ពិន្ទុ${periodLabel}</h2>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ ព្រីន</button>
+      </div>
+    </div>
+    <div class="info-banner">
+      💡 ពិន្ទុ​ខែនីមួយៗគឺ​ជា​<strong>មធ្យមភាគ</strong>នៃខែនោះ (ពិន្ទុ​សរុបនៃគ្រប់​មុខវិជ្ជាក្នុង​ខែ​នោះ ÷ មេគុណសរុប)​ <br>
+      📊 <strong>មធ្យមភាគ ៣ខែ</strong> = (${monthLabels.join(' + ')}) ÷ ៣
+    </div>
+    ${render3MonthsTable(months, monthLabels, periodLabel)}
+  `;
+}
+
+function render3MonthsTable(months, monthLabels, periodLabel) {
+  if (appData.subjects.length === 0) {
+    return `<div class="card"><div class="empty-state"><div class="icon">📚</div>មិនទាន់មានមុខវិជ្ជា<br><br>
+      <button class="btn btn-primary" onclick="navigate('subjects-manage')">បន្ថែមមុខវិជ្ជា</button>
+    </div></div>`;
+  }
+  if (appData.students.length === 0) {
+    return `<div class="card"><div class="empty-state"><div class="icon">👥</div>មិនទាន់មានសិស្ស</div></div>`;
+  }
+
+  // គណនាមធ្យមភាគ​នៃខែទាំងបី
+  const studentsWithStats = appData.students.map((s, idx) => {
+    const monthlyAvgs = months.map(mf => getMonthlyAverage(s.id, mf));
+    const validAvgs = monthlyAvgs.filter(x => x !== null);
+    const avg3 = validAvgs.length === 3 ? (monthlyAvgs[0] + monthlyAvgs[1] + monthlyAvgs[2]) / 3 : null;
+    return { student: s, index: idx, monthlyAvgs, avg3 };
+  });
+
+  // ចំណាត់ថ្នាក់​
+  const ranked = [...studentsWithStats].filter(x => x.avg3 !== null).sort((a, b) => b.avg3 - a.avg3);
+  const rankMap = {};
+  ranked.forEach((x, i) => { rankMap[x.student.id] = i + 1; });
+
+  return `
+    ${printHeader(`ពិន្ទុ${periodLabel} - ថ្នាក់ទី ${appData.settings.className}`, `ឆ្នាំសិក្សា ${appData.settings.schoolYear}`)}
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ល.រ</th>
+            <th>អត្តលេខ</th>
+            <th>ឈ្មោះ</th>
+            <th>ភេទ</th>
+            <th class="text-center">${monthLabels[0]}</th>
+            <th class="text-center">${monthLabels[1]}</th>
+            <th class="text-center">${monthLabels[2]}</th>
+            <th class="text-center grade-avg">មធ្យមភាគ ៣ខែ</th>
+            <th class="text-center">ចំណាត់ថ្នាក់</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${studentsWithStats.map(x => `
+            <tr>
+              <td>${x.index + 1}</td>
+              <td>${escapeHtml(x.student.studentId)}</td>
+              <td>${escapeHtml(x.student.nameKh)}</td>
+              <td>${escapeHtml(x.student.gender)}</td>
+              <td class="grade-cell">${x.monthlyAvgs[0] !== null ? x.monthlyAvgs[0].toFixed(2) : '-'}</td>
+              <td class="grade-cell">${x.monthlyAvgs[1] !== null ? x.monthlyAvgs[1].toFixed(2) : '-'}</td>
+              <td class="grade-cell">${x.monthlyAvgs[2] !== null ? x.monthlyAvgs[2].toFixed(2) : '-'}</td>
+              <td class="grade-cell grade-avg">${x.avg3 !== null ? x.avg3.toFixed(2) : '-'}</td>
+              <td class="grade-cell"><strong>${rankMap[x.student.id] || '-'}</strong></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ========================================================
+   EXAMS - SEMESTER AVERAGE (មធ្យមភាគ​ប្រចាំ​ឆមាស)
+   ======================================================== */
+// Helper: គណនាមធ្យមភាគនៃប្រឡងឆមាស (sem1 ឬ sem2)
+function getSemesterExamAverage(studentId, semField) {
+  let total = 0, coefSum = 0, hasAny = false;
+  appData.subjects.forEach(sub => {
+    const data = getExamData(studentId, sub.name);
+    const val = data[semField];
+    if (val !== '' && val !== null && val !== undefined && !isNaN(parseFloat(val))) {
+      total += parseFloat(val);
+      coefSum += sub.coefficient;
+      hasAny = true;
+    }
+  });
+  return hasAny && coefSum > 0 ? total / coefSum : null;
+}
+
+// Helper: គណនាមធ្យមភាគ ៣ខែ (ខែទាំងបី)
+function get3MonthsAverage(studentId, months) {
+  const monthlyAvgs = months.map(mf => getMonthlyAverage(studentId, mf));
+  if (monthlyAvgs.some(a => a === null)) return null;
+  return (monthlyAvgs[0] + monthlyAvgs[1] + monthlyAvgs[2]) / 3;
+}
+
+function renderSemesterAverage(semNum) {
+  const months = semNum === 1 ? ['m1', 'm2', 'm3'] : ['m4', 'm5', 'm6'];
+  const semField = semNum === 1 ? 'sem1' : 'sem2';
+
+  if (appData.students.length === 0) {
+    document.getElementById('main-content').innerHTML = `
+      <div class="page-header">
+        <h2 class="page-title">មធ្យមភាគប្រចាំឆមាសទី ${semNum}</h2>
+      </div>
+      <div class="card"><div class="empty-state"><div class="icon">👥</div>មិនទាន់មានសិស្ស</div></div>
+    `;
+    return;
+  }
+
+  // គណនាសម្រាប់សិស្សគ្រប់រូប
+  const studentsWithStats = appData.students.map((s, idx) => {
+    const avg3Months = get3MonthsAverage(s.id, months);
+    const avgSemExam = getSemesterExamAverage(s.id, semField);
+    const semesterAvg = (avg3Months !== null && avgSemExam !== null) 
+      ? (avg3Months + avgSemExam) / 2 
+      : null;
+    return { student: s, index: idx, avg3Months, avgSemExam, semesterAvg };
+  });
+
+  // ចំណាត់ថ្នាក់
+  const ranked = [...studentsWithStats].filter(x => x.semesterAvg !== null).sort((a, b) => b.semesterAvg - a.semesterAvg);
+  const rankMap = {};
+  ranked.forEach((x, i) => { rankMap[x.student.id] = i + 1; });
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">មធ្យមភាគប្រចាំឆមាសទី ${semNum}</h2>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ ព្រីន</button>
+      </div>
+    </div>
+    <div class="info-banner">
+      📊 <strong>មធ្យមភាគប្រចាំឆមាសទី ${semNum}</strong> = (មធ្យមភាគ ៣ខែលើកទី ${semNum} + មធ្យមភាគប្រឡងឆមាសទី ${semNum}) ÷ ២
+    </div>
+    ${printHeader(`មធ្យមភាគប្រចាំឆមាសទី ${semNum} - ថ្នាក់ទី ${appData.settings.className}`, `ឆ្នាំសិក្សា ${appData.settings.schoolYear}`)}
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ល.រ</th>
+            <th>អត្តលេខ</th>
+            <th>ឈ្មោះ</th>
+            <th>ភេទ</th>
+            <th class="text-center">មធ្យមភាគ ៣ខែ</th>
+            <th class="text-center">មធ្យមភាគ​ប្រឡងឆមាស</th>
+            <th class="text-center grade-avg">មធ្យមភាគ​ប្រចាំឆមាស</th>
+            <th class="text-center">ចំណាត់ថ្នាក់</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${studentsWithStats.map(x => `
+            <tr>
+              <td>${x.index + 1}</td>
+              <td>${escapeHtml(x.student.studentId)}</td>
+              <td>${escapeHtml(x.student.nameKh)}</td>
+              <td>${escapeHtml(x.student.gender)}</td>
+              <td class="grade-cell">${x.avg3Months !== null ? x.avg3Months.toFixed(2) : '-'}</td>
+              <td class="grade-cell">${x.avgSemExam !== null ? x.avgSemExam.toFixed(2) : '-'}</td>
+              <td class="grade-cell grade-avg">${x.semesterAvg !== null ? x.semesterAvg.toFixed(2) : '-'}</td>
+              <td class="grade-cell"><strong>${rankMap[x.student.id] || '-'}</strong></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ========================================================
+   EXAMS - SEMESTER
+   ======================================================== */
+function renderExamSemester(semNum) {
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">ពិន្ទុឆមាសទី ${semNum}</h2>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ ព្រីន</button>
+      </div>
+    </div>
+    <div class="info-banner">
+      💡 បញ្ចូលពិន្ទុ​ប្រឡង​ឆមាស​នៃ​មុខវិជ្ជា​ទាំងអស់​ក្នុង​តារាង​តែ​មួយ។ ចុច <kbd>Tab</kbd> ឬ <kbd>Enter</kbd> ដើម្បីផ្លាស់ប្ដូរ។ <br>
+      📊 <strong>ពិន្ទុសរុប</strong> = Σ(ពិន្ទុ) | <strong>មធ្យមភាគ</strong> = ពិន្ទុសរុប ÷ មេគុណសរុប
+    </div>
+    <div id="exam-table"></div>
+  `;
+  renderSemesterExamTable(semNum);
+}
+
+function renderSemesterExamTable(semNum) {
+  const semField = semNum === 1 ? 'sem1' : 'sem2';
+  const totalCoef = appData.subjects.reduce((sum, s) => sum + (s.coefficient || 1), 0);
+
+  if (appData.subjects.length === 0) {
+    document.getElementById('exam-table').innerHTML = `
+      <div class="card"><div class="empty-state"><div class="icon">📚</div>មិនទាន់មានមុខវិជ្ជា<br><br>
+        <button class="btn btn-primary" onclick="navigate('subjects-manage')">បន្ថែមមុខវិជ្ជា</button>
+      </div></div>`;
+    return;
+  }
+  if (appData.students.length === 0) {
+    document.getElementById('exam-table').innerHTML = `<div class="card"><div class="empty-state"><div class="icon">👥</div>មិនទាន់មានសិស្ស</div></div>`;
+    return;
+  }
+
+  // គណនាពិន្ទុសិស្សគ្រប់រូប (logic ដូចគ្នាទៅនឹង​ប្រឡង​ប្រចាំខែ)
+  const studentsWithStats = appData.students.map((s, idx) => {
+    const scoresBySubject = appData.subjects.map(sub => {
+      const data = getExamData(s.id, sub.name);
+      return data[semField];
+    });
+    let total = 0;
+    let coefSum = 0;
+    let hasAny = false;
+    appData.subjects.forEach((sub, i) => {
+      const val = scoresBySubject[i];
+      if (val !== '' && val !== null && val !== undefined && !isNaN(parseFloat(val))) {
+        total += parseFloat(val);
+        coefSum += sub.coefficient;
+        hasAny = true;
+      }
+    });
+    const avg = coefSum > 0 ? total / coefSum : null;
+    return {
+      student: s, index: idx, scoresBySubject,
+      total: hasAny ? total : null,
+      coefSum: hasAny ? coefSum : null,
+      avg, hasAny
+    };
+  });
+
+  // ចំណាត់ថ្នាក់
+  const ranked = [...studentsWithStats].filter(x => x.avg !== null).sort((a, b) => b.avg - a.avg);
+  const rankMap = {};
+  ranked.forEach((x, i) => { rankMap[x.student.id] = i + 1; });
+
+  document.getElementById('exam-table').innerHTML = `
+    ${printHeader(`ពិន្ទុប្រឡងឆមាសទី ${semNum} - ថ្នាក់ទី ${appData.settings.className}`, `ឆ្នាំសិក្សា ${appData.settings.schoolYear} | មុខវិជ្ជា ${appData.subjects.length} | មេគុណសរុប ${totalCoef}`)}
+    <div class="table-wrapper">
+      <table class="compact-table monthly-grade-table">
+        <thead>
+          <tr>
+            <th style="min-width: 40px;">ល.រ</th>
+            <th style="min-width: 80px;">អត្តលេខ</th>
+            <th style="min-width: 130px;">ឈ្មោះ</th>
+            <th style="min-width: 50px;">ភេទ</th>
+            ${appData.subjects.map(sub => `
+              <th style="min-width: 75px;">
+                ${escapeHtml(sub.name)}
+                <br><small style="font-weight:400; opacity:0.85;">/${sub.maxScore} ×${sub.coefficient}</small>
+              </th>
+            `).join('')}
+            <th class="grade-avg" style="min-width: 90px;">ពិន្ទុសរុប<br><small style="font-weight:400; opacity:0.85;">Σ(ពិន្ទុ)</small></th>
+            <th class="grade-avg" style="min-width: 80px;">មេគុណសរុប<br><small style="font-weight:400; opacity:0.85;">(បច្ចុប្បន្ន)</small></th>
+            <th class="grade-avg" style="min-width: 85px;">មធ្យមភាគ<br><small style="font-weight:400; opacity:0.85;">សរុប÷មេគុណសរុប</small></th>
+            <th style="min-width: 70px;">ចំណាត់ថ្នាក់</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${studentsWithStats.map(x => `
+            <tr>
+              <td>${x.index + 1}</td>
+              <td>${escapeHtml(x.student.studentId)}</td>
+              <td>${escapeHtml(x.student.nameKh)}</td>
+              <td>${escapeHtml(x.student.gender)}</td>
+              ${appData.subjects.map((sub, i) => `
+                <td class="grade-cell">
+                  <input type="number" min="0" max="${sub.maxScore}" step="0.25" class="grade-input grade-input-sm" 
+                    value="${x.scoresBySubject[i]}" 
+                    data-student="${x.student.id}" data-subject="${escapeHtml(sub.name)}" data-field="${semField}"
+                    onchange="onSemesterGradeChange(this, ${semNum})">
+                </td>
+              `).join('')}
+              <td class="grade-cell grade-avg">${x.total !== null ? x.total.toFixed(2) : ''}</td>
+              <td class="grade-cell grade-avg" style="${x.coefSum !== null && x.coefSum < totalCoef ? 'color: var(--danger);' : ''}">${x.coefSum !== null ? x.coefSum : ''}${x.coefSum !== null && x.coefSum < totalCoef ? `<br><small style="font-weight:400;">(/${totalCoef})</small>` : ''}</td>
+              <td class="grade-cell grade-avg">${x.avg !== null ? x.avg.toFixed(2) : ''}</td>
+              <td class="grade-cell"><strong>${rankMap[x.student.id] || '-'}</strong></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  attachGradeKeyNav();
+}
+
+// រក្សាពិន្ទុ + ធ្វើបច្ចុប្បន្នភាពតែជួរនៃសិស្សនោះ
+function onSemesterGradeChange(input, semNum) {
+  const studentId = input.dataset.student;
+  const subject = input.dataset.subject;
+  const field = input.dataset.field;
+  setExamData(studentId, subject, field, input.value);
+  updateSemesterRowTotals(studentId, field);
+  updateAllSemesterRanks(field);
+}
+
+function updateSemesterRowTotals(studentId, semField) {
+  let total = 0;
+  let coefSum = 0;
+  let hasAny = false;
+  const totalCoef = appData.subjects.reduce((sum, s) => sum + s.coefficient, 0);
+  appData.subjects.forEach(sub => {
+    const data = getExamData(studentId, sub.name);
+    const val = data[semField];
+    if (val !== '' && val !== null && val !== undefined && !isNaN(parseFloat(val))) {
+      total += parseFloat(val);
+      coefSum += sub.coefficient;
+      hasAny = true;
+    }
+  });
+  const row = document.querySelector(`input[data-student="${studentId}"][data-field="${semField}"]`)?.closest('tr');
+  if (!row) return;
+  const cells = row.querySelectorAll('td');
+  // ៤ cells ចុងក្រោយ៖ ពិន្ទុសរុប, មេគុណសរុប, មធ្យមភាគ, ចំណាត់ថ្នាក់
+  cells[cells.length - 4].textContent = hasAny ? total.toFixed(2) : '';
+  const coefCell = cells[cells.length - 3];
+  if (hasAny) {
+    if (coefSum < totalCoef) {
+      coefCell.style.color = 'var(--danger)';
+      coefCell.innerHTML = `${coefSum}<br><small style="font-weight:400;">(/${totalCoef})</small>`;
+    } else {
+      coefCell.style.color = '';
+      coefCell.innerHTML = `${coefSum}`;
+    }
+  } else {
+    coefCell.style.color = '';
+    coefCell.innerHTML = '';
+  }
+  cells[cells.length - 2].textContent = hasAny && coefSum > 0 ? (total / coefSum).toFixed(2) : '';
+}
+
+function updateAllSemesterRanks(semField) {
+  const list = appData.students.map(s => {
+    let total = 0, coef = 0, hasAny = false;
+    appData.subjects.forEach(sub => {
+      const data = getExamData(s.id, sub.name);
+      const val = data[semField];
+      if (val !== '' && val !== null && !isNaN(parseFloat(val))) {
+        total += parseFloat(val);
+        coef += sub.coefficient;
+        hasAny = true;
+      }
+    });
+    return { id: s.id, avg: hasAny && coef > 0 ? total / coef : null };
+  });
+  const ranked = [...list].filter(x => x.avg !== null).sort((a, b) => b.avg - a.avg);
+  const rankMap = {};
+  ranked.forEach((x, i) => { rankMap[x.id] = i + 1; });
+
+  appData.students.forEach(s => {
+    const row = document.querySelector(`input[data-student="${s.id}"][data-field="${semField}"]`)?.closest('tr');
+    if (row) {
+      const cells = row.querySelectorAll('td');
+      cells[cells.length - 1].innerHTML = `<strong>${rankMap[s.id] || '-'}</strong>`;
+    }
+  });
+}
+
+/* ========================================================
+   EXAMS - YEARLY
+   ======================================================== */
+/* ========================================================
+   EXAMS - YEARLY (មធ្យមភាគ​ប្រចាំ​ឆ្នាំ)
+   ======================================================== */
+// Helper: គណនាមធ្យមភាគ​ប្រចាំ​ឆមាស (ដូចទៅនឹង​ទំព័រ semester-average)
+function getStudentSemesterAverage(studentId, semNum) {
+  const months = semNum === 1 ? ['m1', 'm2', 'm3'] : ['m4', 'm5', 'm6'];
+  const semField = semNum === 1 ? 'sem1' : 'sem2';
+  const avg3 = get3MonthsAverage(studentId, months);
+  const avgSemExam = getSemesterExamAverage(studentId, semField);
+  if (avg3 === null || avgSemExam === null) return null;
+  return (avg3 + avgSemExam) / 2;
+}
+
+// Helper: គណនាមធ្យមភាគ​ប្រចាំ​ឆ្នាំ
+function getStudentYearAverage(studentId) {
+  const s1 = getStudentSemesterAverage(studentId, 1);
+  const s2 = getStudentSemesterAverage(studentId, 2);
+  if (s1 === null || s2 === null) return null;
+  return (s1 + s2) / 2;
+}
+
+function renderExamYearly() {
+  if (appData.students.length === 0) {
+    document.getElementById('main-content').innerHTML = `
+      <div class="page-header">
+        <h2 class="page-title">ពិន្ទុប្រចាំឆ្នាំ</h2>
+      </div>
+      <div class="card"><div class="empty-state"><div class="icon">👥</div>មិនទាន់មានសិស្ស</div></div>
+    `;
+    return;
+  }
+
+  // គណនាសម្រាប់សិស្សគ្រប់រូប
+  const studentsWithStats = appData.students.map((s, idx) => {
+    const sem1Avg = getStudentSemesterAverage(s.id, 1);
+    const sem2Avg = getStudentSemesterAverage(s.id, 2);
+    const yearAvg = getStudentYearAverage(s.id);
+    return { student: s, index: idx, sem1Avg, sem2Avg, yearAvg };
+  });
+
+  // ចំណាត់ថ្នាក់​ប្រចាំ​ឆ្នាំ
+  const ranked = [...studentsWithStats].filter(x => x.yearAvg !== null).sort((a, b) => b.yearAvg - a.yearAvg);
+  const rankMap = {};
+  ranked.forEach((x, i) => { rankMap[x.student.id] = i + 1; });
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">ពិន្ទុប្រចាំឆ្នាំ</h2>
+      <div class="page-actions">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ ព្រីន</button>
+      </div>
+    </div>
+    <div class="info-banner">
+      📊 <strong>មធ្យមភាគ​ប្រចាំ​ឆ្នាំ</strong> = (មធ្យមភាគ​ប្រចាំ​ឆមាសទី ១ + មធ្យមភាគ​ប្រចាំ​ឆមាសទី ២) ÷ ២
+    </div>
+    ${printHeader(`ពិន្ទុប្រចាំឆ្នាំ - ថ្នាក់ទី ${appData.settings.className}`, `ឆ្នាំសិក្សា ${appData.settings.schoolYear}`)}
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ល.រ</th>
+            <th>អត្តលេខ</th>
+            <th>ឈ្មោះ</th>
+            <th>ភេទ</th>
+            <th class="text-center">មធ្យមភាគ​ឆមាសទី ១</th>
+            <th class="text-center">មធ្យមភាគ​ឆមាសទី ២</th>
+            <th class="text-center grade-avg">មធ្យមភាគ​ប្រចាំឆ្នាំ</th>
+            <th class="text-center">ចំណាត់ថ្នាក់</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${studentsWithStats.map(x => `
+            <tr>
+              <td>${x.index + 1}</td>
+              <td>${escapeHtml(x.student.studentId)}</td>
+              <td>${escapeHtml(x.student.nameKh)}</td>
+              <td>${escapeHtml(x.student.gender)}</td>
+              <td class="grade-cell">${x.sem1Avg !== null ? x.sem1Avg.toFixed(2) : '-'}</td>
+              <td class="grade-cell">${x.sem2Avg !== null ? x.sem2Avg.toFixed(2) : '-'}</td>
+              <td class="grade-cell grade-avg">${x.yearAvg !== null ? x.yearAvg.toFixed(2) : '-'}</td>
+              <td class="grade-cell"><strong>${rankMap[x.student.id] || '-'}</strong></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ========================================================
+   DATA EXPORT
+   ======================================================== */
+function renderDataExport() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">នាំចេញទិន្នន័យ</h2>
+    </div>
+    <div class="card">
+      <h3 class="section-title">📦 នាំចេញទិន្នន័យពេញលេញ (JSON)</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 12px;">នាំចេញទិន្នន័យទាំងអស់ (សិស្ស, អវត្តមាន, ពិន្ទុ) ជាឯកសារ JSON។ ប្រើនេះដើម្បីបម្រុងទុក ឬផ្ទេរទៅឧបករណ៍ផ្សេង។</p>
+      <button class="btn btn-primary" onclick="exportJSON()">💾 ទាញយក JSON</button>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">📊 នាំចេញបញ្ជីសិស្ស (CSV)</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 12px;">នាំចេញបញ្ជីសិស្សជា CSV សម្រាប់បើកក្នុង Excel, Google Sheets។ មិនរួមបញ្ចូលរូបថត។</p>
+      <button class="btn btn-success" onclick="exportStudentsCSV()">📥 ទាញយក CSV</button>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">📋 នាំចេញពិន្ទុ (CSV)</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 12px;">នាំចេញពិន្ទុរបស់សិស្សទាំងអស់ជា CSV។</p>
+      <button class="btn btn-success" onclick="exportGradesCSV()">📥 ទាញយក CSV</button>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">📅 នាំចេញអវត្តមាន (CSV)</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 12px;">នាំចេញកំណត់ត្រាអវត្តមានទាំងអស់ជា CSV។</p>
+      <button class="btn btn-success" onclick="exportAttendanceCSV()">📥 ទាញយក CSV</button>
+    </div>
+  `;
+}
+
+function downloadFile(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function exportJSON() {
+  const dataStr = JSON.stringify(appData, null, 2);
+  const filename = `classroom_7A_backup_${todayStr()}.json`;
+  downloadFile(dataStr, filename, 'application/json');
+  showToast('✅ នាំចេញ JSON ដោយជោគជ័យ');
+}
+
+function exportStudentsCSV() {
+  if (appData.students.length === 0) { showToast('មិនទាន់មានសិស្ស', true); return; }
+  const headers = ['អត្តលេខ','ឈ្មោះខ្មែរ','ឈ្មោះអង់គ្លេស','ភេទ','ថ្ងៃកំណើត','មកពីសាលា','ទីលំនៅ','ឈ្មោះឪពុក','មុខរបរឪពុក','ទូរសព្ទឪពុក','ឈ្មោះម្តាយ','មុខរបរម្តាយ','ទូរសព្ទម្តាយ','ទីលំនៅឪពុកម្តាយ'];
+  const rows = appData.students.map(s => [
+    s.studentId, s.nameKh, s.nameEn, s.gender, s.dob, s.fromSchool, s.address,
+    s.parents.fatherName, s.parents.fatherJob, s.parents.fatherPhone,
+    s.parents.motherName, s.parents.motherJob, s.parents.motherPhone, s.parents.address
+  ]);
+  const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(c => `"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  downloadFile(csv, `students_7A_${todayStr()}.csv`, 'text/csv;charset=utf-8');
+  showToast('✅ នាំចេញ CSV ដោយជោគជ័យ');
+}
+
+function exportGradesCSV() {
+  if (appData.students.length === 0) { showToast('មិនទាន់មានសិស្ស', true); return; }
+  const headers = ['អត្តលេខ','ឈ្មោះ','មុខវិជ្ជា','ពិន្ទុអតិបរមា','មេគុណ','ខែ១','ខែ២','ខែ៣','មធ្យម៣ខែ១','ប្រឡងឆមាស១','ពិន្ទុឆមាស១','ខែ៤','ខែ៥','ខែ៦','មធ្យម៣ខែ២','ប្រឡងឆមាស២','ពិន្ទុឆមាស២','ប្រចាំឆ្នាំ'];
+  const rows = [];
+  appData.students.forEach(s => {
+    appData.subjects.forEach(sub => {
+      const d = getExamData(s.id, sub.name);
+      const avg1 = calcAvg([d.m1, d.m2, d.m3]);
+      const avg2 = calcAvg([d.m4, d.m5, d.m6]);
+      const sem1Score = (avg1 !== '' && d.sem1 !== '') ? ((parseFloat(avg1) + parseFloat(d.sem1))/2).toFixed(2) : '';
+      const sem2Score = (avg2 !== '' && d.sem2 !== '') ? ((parseFloat(avg2) + parseFloat(d.sem2))/2).toFixed(2) : '';
+      const yearly = (sem1Score !== '' && sem2Score !== '') ? ((parseFloat(sem1Score) + parseFloat(sem2Score))/2).toFixed(2) : '';
+      rows.push([s.studentId, s.nameKh, sub.name, sub.maxScore, sub.coefficient, d.m1, d.m2, d.m3, avg1, d.sem1, sem1Score, d.m4, d.m5, d.m6, avg2, d.sem2, sem2Score, yearly]);
+    });
+  });
+  const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(c => `"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  downloadFile(csv, `grades_7A_${todayStr()}.csv`, 'text/csv;charset=utf-8');
+  showToast('✅ នាំចេញ CSV ដោយជោគជ័យ');
+}
+
+function exportAttendanceCSV() {
+  const dates = Object.keys(appData.attendance).sort();
+  if (dates.length === 0) { showToast('មិនទាន់មានទិន្នន័យអវត្តមាន', true); return; }
+  const headers = ['អត្តលេខ','ឈ្មោះ', ...dates];
+  const rows = appData.students.map(s => {
+    return [s.studentId, s.nameKh, ...dates.map(d => {
+      const status = appData.attendance[d]?.[s.id] || '';
+      return status === 'absent' ? 'អវត្ត' : status === 'permission' ? 'ច្បាប់' : status === 'present' ? 'មក' : '';
+    })];
+  });
+  const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(c => `"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  downloadFile(csv, `attendance_7A_${todayStr()}.csv`, 'text/csv;charset=utf-8');
+  showToast('✅ នាំចេញ CSV ដោយជោគជ័យ');
+}
+
+/* ========================================================
+   DATA IMPORT
+   ======================================================== */
+function renderDataImport() {
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">នាំចូលទិន្នន័យ</h2>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--warning);">
+      <h3 class="section-title">⚠️ ការព្រមាន</h3>
+      <p>មុនពេលនាំចូល សូមនាំចេញទិន្នន័យបច្ចុប្បន្នជាមុនសិន (បម្រុងទុក)។ ការនាំចូលនឹងជំនួសទិន្នន័យដែលមានស្រាប់។</p>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">📦 នាំចូលពី JSON (ពេញលេញ)</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 12px;">នាំចូលឯកសារ JSON ដែលនាំចេញពីកម្មវិធីនេះ។</p>
+      <input type="file" id="json-file" accept=".json">
+      <div style="margin-top: 12px; display: flex; gap: 10px;">
+        <button class="btn btn-warning" onclick="importJSON('replace')">🔄 ជំនួសទាំងអស់</button>
+        <button class="btn btn-primary" onclick="importJSON('merge')">➕ បន្ថែម (រួមបញ្ចូល)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">📊 នាំចូលបញ្ជីសិស្សពី CSV</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 12px;">នាំចូលបញ្ជីសិស្សពី CSV។ ជួរឈរទាមទារ: អត្តលេខ, ឈ្មោះខ្មែរ, ឈ្មោះអង់គ្លេស, ភេទ, ថ្ងៃកំណើត, មកពីសាលា, ទីលំនៅ, ឈ្មោះឪពុក, មុខរបរឪពុក, ទូរសព្ទឪពុក, ឈ្មោះម្តាយ, មុខរបរម្តាយ, ទូរសព្ទម្តាយ, ទីលំនៅឪពុកម្តាយ</p>
+      <input type="file" id="csv-file" accept=".csv">
+      <div style="margin-top: 12px;">
+        <button class="btn btn-success" onclick="importStudentsCSV()">📥 នាំចូលសិស្ស</button>
+      </div>
+    </div>
+  `;
+}
+
+function importJSON(mode) {
+  const fileInput = document.getElementById('json-file');
+  if (!fileInput.files[0]) { showToast('សូមជ្រើសរើសឯកសារ', true); return; }
+  if (!confirm(mode === 'replace' ? 'ជំនួសទិន្នន័យទាំងអស់? សកម្មភាពនេះមិនអាចត្រឡប់ក្រោយបានទេ!' : 'រួមបញ្ចូលទិន្នន័យ?')) return;
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const imported = JSON.parse(e.target.result);
+      // Migrate imported subjects ប្រសិនបើជាទម្រង់ចាស់
+      if (imported.subjects) {
+        imported.subjects = imported.subjects.map(s => {
+          if (typeof s === 'string') return { name: s, maxScore: 100, coefficient: 1 };
+          return { name: s.name, maxScore: s.maxScore || 100, coefficient: s.coefficient || 1 };
+        });
+      }
+      if (mode === 'replace') {
+        appData = {
+          students: imported.students || [],
+          attendance: imported.attendance || {},
+          exams: imported.exams || {},
+          subjects: imported.subjects || appData.subjects,
+          settings: imported.settings || appData.settings
+        };
+      } else {
+        // merge
+        if (imported.students) {
+          const existingIds = new Set(appData.students.map(s => s.studentId));
+          imported.students.forEach(s => {
+            if (!existingIds.has(s.studentId)) appData.students.push(s);
+          });
+        }
+        if (imported.attendance) {
+          Object.keys(imported.attendance).forEach(d => {
+            if (!appData.attendance[d]) appData.attendance[d] = {};
+            Object.assign(appData.attendance[d], imported.attendance[d]);
+          });
+        }
+        if (imported.exams) {
+          Object.keys(imported.exams).forEach(sid => {
+            if (!appData.exams[sid]) appData.exams[sid] = {};
+            Object.assign(appData.exams[sid], imported.exams[sid]);
+          });
+        }
+      }
+      saveData();
+      showToast(`✅ នាំចូល ${appData.students.length} សិស្សដោយជោគជ័យ`);
+      setTimeout(() => navigate('students-list'), 1000);
+    } catch (err) {
+      showToast('មានបញ្ហា: ' + err.message, true);
+    }
+  };
+  reader.readAsText(fileInput.files[0]);
+}
+
+function parseCSV(text) {
+  // remove BOM
+  if (text.charCodeAt(0) === 0xFEFF) text = text.substring(1);
+  const rows = [];
+  let row = [], field = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i+1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else field += c;
+    } else {
+      if (c === '"') inQuotes = true;
+      else if (c === ',') { row.push(field); field = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (field !== '' || row.length > 0) { row.push(field); rows.push(row); row = []; field = ''; }
+        if (c === '\r' && text[i+1] === '\n') i++;
+      } else field += c;
+    }
+  }
+  if (field !== '' || row.length > 0) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function importStudentsCSV() {
+  const fileInput = document.getElementById('csv-file');
+  if (!fileInput.files[0]) { showToast('សូមជ្រើសរើសឯកសារ', true); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const rows = parseCSV(e.target.result);
+      if (rows.length < 2) { showToast('ឯកសារទទេ', true); return; }
+      const dataRows = rows.slice(1).filter(r => r.length > 1 && r[0]);
+      let added = 0;
+      const existingIds = new Set(appData.students.map(s => s.studentId));
+      dataRows.forEach(r => {
+        if (existingIds.has(r[0])) return;
+        appData.students.push({
+          id: genId(),
+          studentId: r[0] || '',
+          nameKh: r[1] || '',
+          nameEn: r[2] || '',
+          gender: (r[3] === 'ស្រី' ? 'ស្រី' : 'ប្រុស'),
+          dob: r[4] || '',
+          fromSchool: r[5] || '',
+          address: r[6] || '',
+          photo: '',
+          parents: {
+            fatherName: r[7] || '',
+            fatherJob: r[8] || '',
+            fatherPhone: r[9] || '',
+            motherName: r[10] || '',
+            motherJob: r[11] || '',
+            motherPhone: r[12] || '',
+            address: r[13] || ''
+          }
+        });
+        added++;
+      });
+      saveData();
+      showToast(`✅ នាំចូល ${added} សិស្សដោយជោគជ័យ`);
+      setTimeout(() => navigate('students-list'), 1000);
+    } catch (err) {
+      showToast('មានបញ្ហា: ' + err.message, true);
+    }
+  };
+  reader.readAsText(fileInput.files[0]);
+}
+
+/* ========================================================
+   DATA BACKUP/RESET
+   ======================================================== */
+function renderDataBackup() {
+  const dataSize = new Blob([JSON.stringify(appData)]).size;
+  const sizeKB = (dataSize / 1024).toFixed(2);
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">បម្រុងទុក/ស្តារ</h2>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">សិស្សសរុប</div>
+        <div class="stat-value">${appData.students.length}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ថ្ងៃកត់ត្រា</div>
+        <div class="stat-value">${Object.keys(appData.attendance).length}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">ទំហំទិន្នន័យ</div>
+        <div class="stat-value">${sizeKB} KB</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">💾 បម្រុងទុករហ័ស</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 12px;">ទាញយកទិន្នន័យទាំងអស់ជាឯកសារ JSON ដើម្បីបម្រុងទុក។ យើងណែនាំឱ្យបម្រុងទុករៀងរាល់សប្តាហ៍។</p>
+      <button class="btn btn-primary" onclick="exportJSON()">💾 បម្រុងទុកឥឡូវ</button>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--danger);">
+      <h3 class="section-title">⚠️ លុបទិន្នន័យទាំងអស់</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 12px;">សកម្មភាពនេះនឹងលុបទិន្នន័យទាំងអស់ (សិស្ស, អវត្តមាន, ពិន្ទុ)។ <strong>មិនអាចត្រឡប់ក្រោយបានទេ!</strong></p>
+      <button class="btn btn-danger" onclick="clearAllData()">🗑️ លុបទិន្នន័យទាំងអស់</button>
+    </div>
+  `;
+}
+
+function clearAllData() {
+  if (!confirm('តើអ្នកប្រាកដទេថាចង់លុបទិន្នន័យទាំងអស់?')) return;
+  if (!confirm('ការសម្រេចចិត្តចុងក្រោយ! នេះមិនអាចត្រឡប់ក្រោយបានទេ។ បន្ត?')) return;
+  appData = {
+    students: [],
+    attendance: {},
+    exams: {},
+    subjects: appData.subjects,
+    settings: appData.settings
+  };
+  saveData();
+  showToast('🗑️ លុបទិន្នន័យទាំងអស់រួចរាល់');
+  setTimeout(() => navigate('dashboard'), 1000);
+}
+
+/* ========================================================
+   SETTINGS PAGE
+   ======================================================== */
+function updateSidebarLabels() {
+  const className = appData.settings.className || '៧A';
+  const teacher = appData.settings.teacherName || '';
+  const school = appData.settings.schoolName || '';
+  const classEl = document.getElementById('sidebar-class-name');
+  const subEl = document.getElementById('sidebar-teacher-name');
+  if (classEl) classEl.textContent = `ថ្នាក់ទី ${className}`;
+  if (subEl) {
+    if (teacher && school) {
+      subEl.innerHTML = `<div style="font-weight:600; color:#fff;">លោកគ្រូ/អ្នកគ្រូ ${escapeHtml(teacher)}</div><div style="font-size:0.8rem; margin-top:2px;">${escapeHtml(school)}</div>`;
+    } else if (teacher) {
+      subEl.innerHTML = `លោកគ្រូ/អ្នកគ្រូ ${escapeHtml(teacher)}`;
+    } else if (school) {
+      subEl.textContent = school;
+    } else {
+      subEl.textContent = 'កម្មវិធីគ្រប់គ្រងថ្នាក់រៀន';
+    }
+  }
+}
+
+function renderSettings() {
+  const s = appData.settings;
+  document.getElementById('main-content').innerHTML = `
+    <div class="page-header">
+      <h2 class="page-title">⚙️ ការកំណត់</h2>
+    </div>
+
+    <div class="info-banner">
+      💡 ព័ត៌មាននៅទីនេះនឹងបង្ហាញនៅ​ sidebar និងលើ​ឯកសារ​ព្រីន​ទាំងអស់ (បញ្ជីសិស្ស តារាងពិន្ទុ អវត្តមាន។ល។)
+    </div>
+
+    <form id="settings-form" onsubmit="event.preventDefault(); saveSettings();">
+      <div class="card">
+        <h3 class="section-title">ព័ត៌មានគ្រូបង្រៀន</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ឈ្មោះលោកគ្រូ/អ្នកគ្រូ *</label>
+            <input type="text" name="teacherName" value="${escapeHtml(s.teacherName || '')}" placeholder="ឧ. សុខ វិទ្យា" required>
+          </div>
+          <div class="form-group">
+            <label>ឈ្មោះសាលា</label>
+            <input type="text" name="schoolName" value="${escapeHtml(s.schoolName || '')}" placeholder="ឧ. អនុវិទ្យាល័យ ហ៊ុនសែន">
+          </div>
+        </div>
+
+        <h3 class="section-title">ព័ត៌មានថ្នាក់រៀន</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ឈ្មោះថ្នាក់ *</label>
+            <input type="text" name="className" value="${escapeHtml(s.className || '')}" placeholder="ឧ. ៧A, ៨B, ៩C" required>
+            <small style="color: var(--text-secondary); margin-top: 4px;">បញ្ចូលគ្រាន់តែលេខ​ និងអក្សរ (ឧ. ៨A) — ពាក្យ "ថ្នាក់ទី" នឹងបន្ថែម​ដោយ​ស្វ័យ​ប្រវត្តិ</small>
+          </div>
+          <div class="form-group">
+            <label>ឆ្នាំសិក្សា *</label>
+            <input type="text" name="schoolYear" value="${escapeHtml(s.schoolYear || '')}" placeholder="ឧ. ២០២៥-២០២៦" required>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="submit" class="btn btn-primary">💾 រក្សាទុក</button>
+          <button type="button" class="btn btn-secondary" onclick="navigate('dashboard')">បោះបង់</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="card" style="margin-top: 16px;">
+      <h3 class="section-title">📋 ការមើលជាមុន</h3>
+      <div style="display: grid; gap: 12px;">
+        <div style="padding: 12px; background: var(--bg-primary); border-radius: 8px;">
+          <strong style="color: var(--accent-dark);">នៅ Sidebar ៖</strong><br>
+          <span style="font-family: 'Noto Serif Khmer', serif; font-size: 1.1rem; color: var(--accent-dark);">ថ្នាក់ទី ${escapeHtml(s.className || '៧A')}</span><br>
+          <small>${s.teacherName ? `លោកគ្រូ/អ្នកគ្រូ ${escapeHtml(s.teacherName)}` : 'កម្មវិធីគ្រប់គ្រងថ្នាក់រៀន'}</small>
+          ${s.schoolName ? `<br><small style="opacity: 0.7;">${escapeHtml(s.schoolName)}</small>` : ''}
+        </div>
+        <div style="padding: 12px; background: var(--bg-primary); border-radius: 8px;">
+          <strong style="color: var(--accent-dark);">នៅឯកសារព្រីន ៖</strong><br>
+          ${s.schoolName ? `<div style="font-weight:600;">${escapeHtml(s.schoolName)}</div>` : ''}
+          <div>បញ្ជីសិស្សថ្នាក់ទី ${escapeHtml(s.className || '៧A')}</div>
+          <div>ឆ្នាំសិក្សា ${escapeHtml(s.schoolYear || '')}</div>
+          ${s.teacherName ? `<div style="margin-top: 4px;">គ្រូបន្ទុកថ្នាក់ ៖ ${escapeHtml(s.teacherName)}</div>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function saveSettings() {
+  const form = document.getElementById('settings-form');
+  const data = new FormData(form);
+  appData.settings.teacherName = (data.get('teacherName') || '').trim();
+  appData.settings.schoolName = (data.get('schoolName') || '').trim();
+  appData.settings.className = (data.get('className') || '').trim();
+  appData.settings.schoolYear = (data.get('schoolYear') || '').trim();
+  saveData();
+  updateSidebarLabels();
+  showToast('✅ រក្សាទុកការកំណត់ដោយជោគជ័យ');
+  renderSettings(); // refresh preview
+}
+
+/* ========================================================
+   INIT
+   ======================================================== */
+loadTheme();
+loadData();
+updateSidebarLabels();
+navigate('dashboard');
+</script>
+</body>
+</html>
